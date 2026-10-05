@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,17 @@
   --radius:8px;--radius2:12px;
   --shadow:0 4px 24px rgba(0,0,0,.4);
 }
+[data-theme="light"] {
+  --bg:#f6f8fa;--bg2:#ffffff;--bg3:#f0f2f4;--bg4:#d0d7de;
+  --border:#d0d7de;--border2:#adb5bd;
+  --text:#1f2328;--text2:#57606a;--text3:#768390;
+  --accent:#0969da;--accent2:#0550ae;
+  --green:#1a7f37;--green2:#2da44e;
+  --red:#cf222e;--red2:#a40e26;
+  --yellow:#9a6700;--yellow2:#7d4e00;
+  --shadow:0 4px 24px rgba(0,0,0,.12);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
      background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
@@ -334,7 +345,7 @@ textarea{resize:vertical;min-height:60px}
     </div>
   </div>
   <!-- ── BARRA DE SESIÓN ── -->
-  <div id="sessionBar" style="background:#1a1a2e;color:#b8860b;text-align:center;padding:4px 16px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px">
+  <div id="sessionBar" style="background:var(--bg2);color:var(--yellow);border-top:1px solid var(--border);text-align:center;padding:4px 16px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px">
     Sesión activa &middot; expira en
     <span id="sessionTimer" style="font-weight:700;font-family:'Courier New',monospace">20:00</span>
     <button class="btn btn-ghost btn-sm" onclick="resetTimer()" style="padding:2px 8px;font-size:10px">Renovar</button>
