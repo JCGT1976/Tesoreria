@@ -327,8 +327,17 @@ textarea{resize:vertical;min-height:60px}
         <span id="userDisplay">—</span>
         <span class="role-badge" id="roleDisplay">—</span>
       </div>
+      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Cambiar tema">☼</button>
+      <button class="btn btn-ghost btn-sm" id="btnIdioma" onclick="toggleIdioma()">ES</button>
+      <button class="btn btn-ghost btn-sm" onclick="volverPortal()">⬛ Portal</button>
       <button class="btn btn-ghost btn-sm" onclick="doLogout()">Salir</button>
     </div>
+  </div>
+  <!-- ── BARRA DE SESIÓN ── -->
+  <div id="sessionBar" style="background:#1a1a2e;color:#b8860b;text-align:center;padding:4px 16px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px">
+    Sesión activa &middot; expira en
+    <span id="sessionTimer" style="font-weight:700;font-family:'Courier New',monospace">20:00</span>
+    <button class="btn btn-ghost btn-sm" onclick="resetTimer()" style="padding:2px 8px;font-size:10px">Renovar</button>
   </div>
 
   <!-- TABS -->
@@ -1214,13 +1223,60 @@ document.addEventListener('DOMContentLoaded', function() {
 // ══════════════════════════════════════════
 // APP BOOTSTRAP (entry point)
 // ══════════════════════════════════════════
+var PORTAL_URL = 'https://jcgt1976.github.io/SIF-Portal/';
+var RMAP = {
+  admin_master: 'Admon Master', admin: 'Admin',
+  tesoreria_tesorero: 'Tesorero', tesoreria_capturista: 'Capturista',
+  tesoreria_view: 'Consulta', cohost: 'Cohost', view: 'Vista'
+};
+var SESSION_TOTAL = 1200;
+var sessionSeconds = SESSION_TOTAL;
+var sessionInterval = null;
+var _resetThrottle = null;
+
+function startTimer() {
+  sessionSeconds = SESSION_TOTAL;
+  clearInterval(sessionInterval);
+  sessionInterval = setInterval(function() {
+    sessionSeconds--;
+    var m = Math.floor(sessionSeconds/60).toString().padStart(2,'0');
+    var s = (sessionSeconds%60).toString().padStart(2,'0');
+    var el = document.getElementById('sessionTimer');
+    if (el) {
+      el.textContent = m + ':' + s;
+      el.style.color = sessionSeconds <= 300 ? '#c0392b' : '#b8860b';
+    }
+    if (sessionSeconds <= 0) doLogout();
+  }, 1000);
+  var evts = ['click','keydown','input','touchstart','scroll','mousemove','pointerdown'];
+  evts.forEach(function(ev) { document.addEventListener(ev, resetTimer, { passive: true }); });
+}
+window.resetTimer = function resetTimer() {
+  if (_resetThrottle) return;
+  _resetThrottle = setTimeout(function() { _resetThrottle = null; }, 1000);
+  sessionSeconds = SESSION_TOTAL;
+  var el = document.getElementById('sessionTimer');
+  if (el) el.style.color = '#b8860b';
+};
+window.volverPortal = function volverPortal() { window.location.href = PORTAL_URL; };
+window.toggleTheme = function toggleTheme() {
+  var html = document.documentElement;
+  html.dataset.theme = (html.dataset.theme === 'light') ? 'dark' : 'light';
+  localStorage.setItem('sif_tesoreria_theme', html.dataset.theme);
+};
+window.toggleIdioma = function toggleIdioma() {
+  showToast('Idioma: Español (único disponible)', 'info');
+};
+(function(){ var t = localStorage.getItem('sif_tesoreria_theme'); if (t) document.documentElement.dataset.theme = t; })();
+
 window.__initReport__ = function __initReport__(role) {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('appScreen').style.display   = 'flex';
   document.getElementById('appScreen').style.flexDirection = 'column';
-  document.getElementById('userDisplay').textContent   = currentUser.username || '—';
-  document.getElementById('roleDisplay').textContent   = role;
+  document.getElementById('userDisplay').textContent   = currentUser.nombre || currentUser.username || '—';
+  document.getElementById('roleDisplay').textContent   = RMAP[role] || role;
 
+  startTimer();
   applyRBAC(role);
   initRealtime();
 
