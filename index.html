@@ -310,15 +310,15 @@ textarea{resize:vertical;min-height:60px}
     </div>
     <div id="loginError"></div>
     <div class="form-group">
-      <label>Usuario</label>
+      <label data-i18n="lbl_user">Usuario</label>
       <input type="text" id="usr" placeholder="usuario" autocomplete="username">
     </div>
     <div class="form-group">
-      <label>Contraseña</label>
+      <label data-i18n="lbl_pwd">Contraseña</label>
       <input type="password" id="pwd" autocomplete="current-password">
     </div>
     <button class="btn btn-primary btn-block" onclick="doLogin()" id="btnLogin">
-      <span id="loginSpinner" style="display:none">⏳</span> Entrar
+      <span id="loginSpinner" style="display:none">⏳</span> <span data-i18n="btn_enter">Entrar</span>
     </button>
   </div>
 </div>
@@ -341,32 +341,32 @@ textarea{resize:vertical;min-height:60px}
       <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Cambiar tema">☼</button>
       <button class="btn btn-ghost btn-sm" id="btnIdioma" onclick="toggleIdioma()">ES</button>
       <button class="btn btn-ghost btn-sm" onclick="volverPortal()">⬛ Portal</button>
-      <button class="btn btn-ghost btn-sm" onclick="doLogout()">Salir</button>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()"><span data-i18n="btn_salir">Salir</span></button>
     </div>
   </div>
   <!-- ── BARRA DE SESIÓN ── -->
   <div id="sessionBar" style="background:var(--bg2);color:var(--yellow);border-top:1px solid var(--border);text-align:center;padding:4px 16px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px">
-    Sesión activa &middot; expira en
+    <span data-i18n="ses_active">Sesión activa</span> &middot; <span data-i18n="ses_expires">expira en</span>
     <span id="sessionTimer" style="font-weight:700;font-family:'Courier New',monospace">20:00</span>
-    <button class="btn btn-ghost btn-sm" onclick="resetTimer()" style="padding:2px 8px;font-size:10px">Renovar</button>
+    <button class="btn btn-ghost btn-sm" onclick="resetTimer()" style="padding:2px 8px;font-size:10px"><span data-i18n="ses_renew">Renovar</span></button>
   </div>
 
   <!-- TABS -->
   <div class="tab-nav" id="tabNav">
     <button class="tab-btn active" id="tab-dashboard" onclick="switchTab('dashboard')">
-      📊 Dashboard
+      📊 <span data-i18n="tab_dashboard">Dashboard</span>
     </button>
     <button class="tab-btn" id="tab-transacciones" onclick="switchTab('transacciones')">
-      💳 Transacciones
+      💳 <span data-i18n="tab_tx">Transacciones</span>
     </button>
     <button class="tab-btn" id="tab-cortes" onclick="switchTab('cortes')">
-      📋 Cortes de Caja
+      📋 <span data-i18n="tab_cortes">Cortes de Caja</span>
     </button>
     <button class="tab-btn" id="tab-ingenieria" onclick="switchTab('ingenieria')">
-      ⚙️ Ingeniería Financiera
+      ⚙️ <span data-i18n="tab_ing">Ingeniería Financiera</span>
     </button>
     <button class="tab-btn" id="tab-control" onclick="switchTab('control')">
-      🛡️ Control de Finanzas
+      🛡️ <span data-i18n="tab_ctrl">Control de Finanzas</span>
     </button>
   </div>
 
@@ -450,7 +450,7 @@ textarea{resize:vertical;min-height:60px}
     <div class="section-hdr">
       <h3>💳 Registro de Transacciones</h3>
       <div style="display:flex;gap:8px">
-        <button class="btn btn-success btn-sm" onclick="openTxModal()" id="btnNuevaTx">+ Nueva Transacción</button>
+        <button class="btn btn-success btn-sm" onclick="openTxModal()" id="btnNuevaTx"><span data-i18n="btn_new_tx">+ Nueva Transacción</span></button>
         <button class="btn btn-ghost btn-sm" onclick="exportTxCSV()">⬇ CSV</button>
       </div>
     </div>
@@ -494,24 +494,24 @@ textarea{resize:vertical;min-height:60px}
         <label>Buscar</label>
         <input type="text" id="fltBuscar" placeholder="Concepto / referencia">
       </div>
-      <button class="btn btn-primary btn-sm" onclick="loadTransacciones()">Filtrar</button>
-      <button class="btn btn-ghost btn-sm" onclick="resetTxFilters()">Limpiar</button>
+      <button class="btn btn-primary btn-sm" onclick="loadTransacciones()"><span data-i18n="btn_filter">Filtrar</span></button>
+      <button class="btn btn-ghost btn-sm" onclick="resetTxFilters()"><span data-i18n="btn_clear">Limpiar</span></button>
     </div>
 
     <div class="table-wrap" id="txTableWrap">
       <table>
         <thead>
           <tr>
-            <th>Fecha</th>
-            <th>Folio</th>
-            <th>Sucursal</th>
-            <th>Tipo</th>
-            <th>Categoría</th>
-            <th>Concepto</th>
+            <th data-i18n="th_fecha">Fecha</th>
+            <th data-i18n="th_folio">Folio</th>
+            <th data-i18n="th_sucursal">Sucursal</th>
+            <th data-i18n="th_tipo">Tipo</th>
+            <th data-i18n="th_categoria">Categoría</th>
+            <th data-i18n="th_concepto">Concepto</th>
             <th class="text-right">Importe MXN</th>
-            <th>Estado</th>
-            <th>Capturó</th>
-            <th>Acciones</th>
+            <th data-i18n="th_estado">Estado</th>
+            <th data-i18n="th_capturo">Capturó</th>
+            <th data-i18n="th_acciones">Acciones</th>
           </tr>
         </thead>
         <tbody id="txTableBody">
@@ -526,14 +526,14 @@ textarea{resize:vertical;min-height:60px}
   <div class="tab-panel" id="panel-cortes">
     <div class="section-hdr">
       <h3>📋 Cortes de Caja</h3>
-      <button class="btn btn-success btn-sm" onclick="openCorteModal()" id="btnNuevoCorte">+ Generar Corte</button>
+      <button class="btn btn-success btn-sm" onclick="openCorteModal()" id="btnNuevoCorte"><span data-i18n="btn_gen_corte">+ Generar Corte</span></button>
     </div>
 
     <!-- Tipo selector -->
     <div style="display:flex;gap:8px;margin-bottom:16px">
-      <button class="btn btn-primary btn-sm" id="corteTab-diario" onclick="setCorteTipo('diario')">Diario</button>
-      <button class="btn btn-ghost btn-sm" id="corteTab-semanal" onclick="setCorteTipo('semanal')">Semanal</button>
-      <button class="btn btn-ghost btn-sm" id="corteTab-mensual" onclick="setCorteTipo('mensual')">Mensual</button>
+      <button class="btn btn-primary btn-sm" id="corteTab-diario" onclick="setCorteTipo('diario')"><span data-i18n="btn_daily">Diario</span></button>
+      <button class="btn btn-ghost btn-sm" id="corteTab-semanal" onclick="setCorteTipo('semanal')"><span data-i18n="btn_weekly">Semanal</span></button>
+      <button class="btn btn-ghost btn-sm" id="corteTab-mensual" onclick="setCorteTipo('mensual')"><span data-i18n="btn_monthly">Mensual</span></button>
     </div>
 
     <!-- Corte actual highlight -->
@@ -576,16 +576,16 @@ textarea{resize:vertical;min-height:60px}
       <table>
         <thead>
           <tr>
-            <th>Folio</th>
-            <th>Tipo</th>
-            <th>Sucursal</th>
-            <th>Período</th>
+            <th data-i18n="th_folio">Folio</th>
+            <th data-i18n="th_tipo">Tipo</th>
+            <th data-i18n="th_sucursal">Sucursal</th>
+            <th data-i18n="th_periodo">Período</th>
             <th class="text-right">Entradas</th>
             <th class="text-right">Salidas</th>
             <th class="text-right">Neto</th>
             <th class="text-right">Saldo Final</th>
-            <th>Estado</th>
-            <th>Generado por</th>
+            <th data-i18n="th_estado">Estado</th>
+            <th data-i18n="th_gen_por">Generado por</th>
           </tr>
         </thead>
         <tbody id="cortesTableBody">
@@ -602,7 +602,7 @@ textarea{resize:vertical;min-height:60px}
       <div class="card">
         <div class="card-header">
           <div class="card-title"><span class="icon">⚙️</span>Reglas de Barrido</div>
-          <button class="btn btn-success btn-sm" onclick="openReglaModal()" id="btnNuevaRegla">+ Crear Regla</button>
+          <button class="btn btn-success btn-sm" onclick="openReglaModal()" id="btnNuevaRegla"><span data-i18n="btn_new_rule">+ Crear Regla</span></button>
         </div>
         <div id="reglasList">
           <div class="empty-state"><p>⏳ Cargando...</p></div>
@@ -613,7 +613,7 @@ textarea{resize:vertical;min-height:60px}
         <div class="card-header">
           <div class="card-title"><span class="icon">🔔</span>Centro de Alertas</div>
           <div style="display:flex;gap:6px">
-            <button class="btn btn-warning btn-sm" onclick="verificarLimites()">Verificar Límites</button>
+            <button class="btn btn-warning btn-sm" onclick="verificarLimites()"><span data-i18n="btn_verify">Verificar Límites</span></button>
             <button class="btn btn-ghost btn-sm" onclick="loadAlertas()">🔄</button>
           </div>
         </div>
@@ -627,7 +627,7 @@ textarea{resize:vertical;min-height:60px}
     <div class="card">
       <div class="card-header">
         <div class="card-title"><span class="icon">🛡️</span>Límites de Riesgo</div>
-        <button class="btn btn-primary btn-sm" onclick="openLimiteModal()" id="btnNuevoLimite">+ Nuevo Límite</button>
+        <button class="btn btn-primary btn-sm" onclick="openLimiteModal()" id="btnNuevoLimite"><span data-i18n="btn_new_limit">+ Nuevo Límite</span></button>
       </div>
       <div id="limitesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
         <div class="empty-state"><p>⏳ Cargando...</p></div>
@@ -643,13 +643,13 @@ textarea{resize:vertical;min-height:60px}
         <table>
           <thead>
             <tr>
-              <th>Fecha</th>
-              <th>Regla</th>
-              <th>Origen</th>
-              <th>Destino</th>
+              <th data-i18n="th_fecha">Fecha</th>
+              <th data-i18n="th_regla">Regla</th>
+              <th data-i18n="th_origen">Origen</th>
+              <th data-i18n="th_destino">Destino</th>
               <th class="text-right">Monto</th>
-              <th>Ejecutado por</th>
-              <th>Resultado</th>
+              <th data-i18n="th_ejec_por">Ejecutado por</th>
+              <th data-i18n="th_resultado">Resultado</th>
             </tr>
           </thead>
           <tbody id="barridosBody">
@@ -667,16 +667,16 @@ textarea{resize:vertical;min-height:60px}
       <div class="card">
         <div class="card-header">
           <div class="card-title"><span class="icon">📊</span>Posición Consolidada</div>
-          <button class="btn btn-ghost btn-sm" onclick="loadPosicion()">🔄 Actualizar</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadPosicion()"><span data-i18n="btn_refresh">🔄 Actualizar</span></button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Empresa</th>
-                <th>Cuenta</th>
+                <th data-i18n="th_empresa">Empresa</th>
+                <th data-i18n="th_cuenta">Cuenta</th>
                 <th class="text-right">Saldo MXN</th>
-                <th>Estado</th>
+                <th data-i18n="th_estado">Estado</th>
               </tr>
             </thead>
             <tbody id="posicionBody">
@@ -728,7 +728,7 @@ textarea{resize:vertical;min-height:60px}
         <table>
           <thead>
             <tr>
-              <th>Fecha</th>
+              <th data-i18n="th_fecha">Fecha</th>
               <th>Usuario</th>
               <th>Tabla</th>
               <th>Operación</th>
@@ -1276,8 +1276,63 @@ window.toggleTheme = function toggleTheme() {
   localStorage.setItem('sif_tesoreria_theme', html.dataset.theme);
 };
 window.toggleIdioma = function toggleIdioma() {
-  showToast('Idioma: Español (único disponible)', 'info');
+  applyLang(currentLang === 'es' ? 'en' : 'es');
 };
+// ── INTERNACIONALIZACIÓN (ES / EN) ────────────────────────────
+var currentLang = localStorage.getItem('sif_tesoreria_lang') || 'es';
+var I18N = {
+  es: {
+    tab_dashboard:'Dashboard', tab_tx:'Transacciones', tab_cortes:'Cortes de Caja',
+    tab_ing:'Ingeniería Financiera', tab_ctrl:'Control de Finanzas',
+    ses_active:'Sesión activa', ses_expires:'expira en', ses_renew:'Renovar',
+    lbl_user:'Usuario', lbl_pwd:'Contraseña', btn_enter:'Entrar',
+    btn_salir:'Salir', btn_new_tx:'+ Nueva Transacción', btn_filter:'Filtrar',
+    btn_clear:'Limpiar', btn_gen_corte:'+ Generar Corte',
+    btn_daily:'Diario', btn_weekly:'Semanal', btn_monthly:'Mensual',
+    btn_new_rule:'+ Crear Regla', btn_verify:'Verificar Límites',
+    btn_new_limit:'+ Nuevo Límite', btn_refresh:'🔄 Actualizar',
+    th_fecha:'Fecha', th_folio:'Folio', th_sucursal:'Sucursal', th_tipo:'Tipo',
+    th_categoria:'Categoría', th_concepto:'Concepto', th_importe:'Importe MXN',
+    th_estado:'Estado', th_capturo:'Capturó', th_acciones:'Acciones',
+    th_periodo:'Período', th_entradas:'Entradas', th_salidas:'Salidas',
+    th_neto:'Neto', th_saldo_final:'Saldo Final', th_gen_por:'Generado por',
+    th_regla:'Regla', th_origen:'Origen', th_destino:'Destino',
+    th_monto:'Monto', th_ejec_por:'Ejecutado por', th_resultado:'Resultado',
+    th_empresa:'Empresa', th_cuenta:'Cuenta', th_saldo:'Saldo MXN'
+  },
+  en: {
+    tab_dashboard:'Dashboard', tab_tx:'Transactions', tab_cortes:'Cash Cuts',
+    tab_ing:'Financial Engineering', tab_ctrl:'Finance Control',
+    ses_active:'Session active', ses_expires:'expires in', ses_renew:'Renew',
+    lbl_user:'Username', lbl_pwd:'Password', btn_enter:'Sign In',
+    btn_salir:'Sign Out', btn_new_tx:'+ New Transaction', btn_filter:'Filter',
+    btn_clear:'Clear', btn_gen_corte:'+ Generate Cut',
+    btn_daily:'Daily', btn_weekly:'Weekly', btn_monthly:'Monthly',
+    btn_new_rule:'+ Create Rule', btn_verify:'Verify Limits',
+    btn_new_limit:'+ New Limit', btn_refresh:'🔄 Refresh',
+    th_fecha:'Date', th_folio:'Ref', th_sucursal:'Branch', th_tipo:'Type',
+    th_categoria:'Category', th_concepto:'Concept', th_importe:'Amount MXN',
+    th_estado:'Status', th_capturo:'Entered by', th_acciones:'Actions',
+    th_periodo:'Period', th_entradas:'Inflows', th_salidas:'Outflows',
+    th_neto:'Net', th_saldo_final:'Final Balance', th_gen_por:'Generated by',
+    th_regla:'Rule', th_origen:'Source', th_destino:'Target',
+    th_monto:'Amount', th_ejec_por:'Executed by', th_resultado:'Result',
+    th_empresa:'Company', th_cuenta:'Account', th_saldo:'Balance MXN'
+  }
+};
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('sif_tesoreria_lang', lang);
+  var dict = I18N[lang] || I18N.es;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  var btnIdioma = document.getElementById('btnIdioma');
+  if (btnIdioma) btnIdioma.textContent = lang === 'es' ? 'ES' : 'EN';
+}
+// Apply saved language on load (called after DOM ready)
 (function(){ var t = localStorage.getItem('sif_tesoreria_theme'); if (t) document.documentElement.dataset.theme = t; })();
 
 window.__initReport__ = function __initReport__(role) {
@@ -1288,6 +1343,7 @@ window.__initReport__ = function __initReport__(role) {
   document.getElementById('roleDisplay').textContent   = RMAP[role] || role;
 
   startTimer();
+  applyLang(currentLang);
   applyRBAC(role);
   initRealtime();
 
