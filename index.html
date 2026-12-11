@@ -7,27 +7,18 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-:root {
-  --accent:      #F59E0B;
-  --accent-dark: #D97706;
-  --accent-bg:   #FFFBEB;
-  --header-bg:   #0F172A;
-  --bg:          #F1F5F9;
-  --surface:     #FFFFFF;
-  --text:        #1E293B;
-  --text-muted:  #64748B;
-  --border:      #E2E8F0;
-  --green:       #10B981;
-  --red:         #EF4444;
-  --orange:      #F97316;
-  --radius:      8px;
-  --shadow:      0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
-  --shadow-md:   0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
+:root{
+  --accent:#F59E0B;--accent-dark:#D97706;--accent-bg:#FFFBEB;
+  --header-bg:#0F172A;--bg:#F1F5F9;--surface:#FFFFFF;
+  --text:#1E293B;--text-muted:#64748B;--border:#E2E8F0;
+  --green:#10B981;--red:#EF4444;--orange:#F97316;
+  --radius:8px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
 
-/* ===== LOGIN ===== */
+/* LOGIN */
 #loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--header-bg)}
 .login-card{background:var(--surface);border-radius:12px;padding:40px 36px;width:360px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .login-logo{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px}
@@ -35,18 +26,20 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--
 .login-subtitle{font-size:13px;color:var(--text-muted);margin-bottom:28px}
 .login-card input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:14px;margin-bottom:12px;outline:none;transition:border-color .15s}
 .login-card input:focus{border-color:var(--accent)}
-.login-card .btn-login{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s}
-.login-card .btn-login:hover{background:var(--accent-dark)}
+.btn-login{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s}
+.btn-login:hover{background:var(--accent-dark)}
 #loginErr{margin-top:10px;font-size:13px;color:var(--red);min-height:18px;text-align:center}
 
-/* ===== APP SHELL ===== */
+/* APP */
 #app{display:flex;flex-direction:column;min-height:100vh}
 
-/* ===== HEADER ===== */
+/* HEADER */
 .app-header{background:var(--header-bg);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;flex-shrink:0;position:sticky;top:0;z-index:100}
-.header-left{display:flex;align-items:center;gap:14px}
+.header-left{display:flex;align-items:center;gap:10px}
+.btn-back-portal{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);font-size:12px;padding:5px 11px;border-radius:var(--radius);cursor:pointer;transition:all .15s}
+.btn-back-portal:hover{background:rgba(255,255,255,.1);color:#fff}
+.header-sep{color:rgba(255,255,255,.2)}
 .header-brand{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45)}
-.header-sep{color:rgba(255,255,255,.2);font-size:16px}
 .header-module{font-size:16px;font-weight:700;color:var(--accent)}
 .header-center{display:flex;align-items:center}
 .suc-toggle{display:flex;background:rgba(255,255,255,.1);border-radius:6px;padding:3px}
@@ -54,61 +47,60 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--
 .suc-btn.active{background:var(--accent);color:#fff;font-weight:600}
 .header-right{display:flex;align-items:center;gap:12px}
 #headerUser{font-size:13px;color:rgba(255,255,255,.65);font-weight:500}
-.btn-back-portal{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);font-size:12px;padding:5px 11px;border-radius:var(--radius);cursor:pointer;transition:all .15s}
-.btn-back-portal:hover{background:rgba(255,255,255,.1);color:#fff}
-.btn-logout{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);font-size:12px;padding:5px 12px;border-radius:var(--radius);cursor:pointer;transition:all .15s}
+.btn-logout{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);font-size:12px;padding:5px 12px;border-radius:var(--radius);cursor:pointer}
 .btn-logout:hover{background:rgba(255,255,255,.1);color:#fff}
 
-/* ===== TAB NAV ===== */
+/* TAB NAV */
 .tab-nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 24px;gap:4px;flex-shrink:0}
 .tab-btn{background:transparent;border:none;color:var(--text-muted);font-size:13px;font-weight:500;padding:14px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
 .tab-btn:hover{color:var(--text)}
 .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 
-/* ===== MAIN ===== */
+/* MAIN */
 .app-main{flex:1;padding:24px;overflow-y:auto}
 .tab-panel{display:none}
-.tab-panel.active{display:block}
 
-/* ===== KPI CARDS ===== */
+/* KPI */
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
 .kpi-card{background:var(--surface);border-radius:var(--radius);padding:18px 20px;border-left:4px solid var(--accent);box-shadow:var(--shadow)}
-.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:8px}
-.kpi-value{font-size:22px;font-weight:700;color:var(--text)}
 .kpi-card.kpi-green-border{border-left-color:var(--green)}
 .kpi-card.kpi-red-border{border-left-color:var(--red)}
+.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:8px}
+.kpi-value{font-size:22px;font-weight:700;color:var(--text)}
 
-/* ===== SECTION CARD ===== */
+/* SECTION CARD */
 .section-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden}
 .section-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
 .section-header h2{font-size:15px;font-weight:600;color:var(--text)}
 .header-actions{display:flex;align-items:center;gap:10px}
 
-/* ===== BUTTONS ===== */
+/* BUTTONS */
 .btn-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:13px;font-weight:600;padding:8px 16px;cursor:pointer;transition:background .15s}
 .btn-primary:hover{background:var(--accent-dark)}
-.btn-secondary{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:var(--radius);font-size:13px;font-weight:600;padding:7px 15px;cursor:pointer;transition:all .15s}
+.btn-secondary{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:var(--radius);font-size:13px;font-weight:600;padding:7px 15px;cursor:pointer}
 .btn-secondary:hover{background:var(--accent-bg)}
-.btn-ghost{background:transparent;color:var(--text-muted);border:1.5px solid var(--border);border-radius:var(--radius);font-size:13px;padding:7px 14px;cursor:pointer;transition:all .15s}
+.btn-ghost{background:transparent;color:var(--text-muted);border:1.5px solid var(--border);border-radius:var(--radius);font-size:13px;padding:7px 14px;cursor:pointer}
 .btn-ghost:hover{border-color:var(--text-muted);color:var(--text)}
+.btn-del{background:transparent;border:none;color:var(--red);font-size:13px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:4px;opacity:.7}
+.btn-del:hover{opacity:1;background:#FEE2E2}
 
-/* ===== FILTERS ===== */
+/* FILTERS */
 .filter-row{display:flex;align-items:center;gap:16px;padding:14px 20px;background:#F8FAFC;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .filter-row label{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px}
 .filter-row input,.filter-row select{border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:13px;outline:none;background:#fff}
 .filter-row input:focus,.filter-row select:focus{border-color:var(--accent)}
 
-/* ===== TABLES ===== */
+/* TABLES */
 .table-wrap{overflow-x:auto}
 table.data-table{width:100%;border-collapse:collapse;font-size:13px}
-table.data-table thead th{background:#F8FAFC;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+table.data-table thead th{background:#F8FAFC;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
 table.data-table tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
 table.data-table tbody tr:hover{background:#F8FAFC}
-table.data-table tbody td{padding:10px 16px;color:var(--text);vertical-align:middle}
+table.data-table tbody td{padding:9px 14px;color:var(--text);vertical-align:middle}
 table.data-table tbody td.loading,
 table.data-table tbody td.empty{text-align:center;color:var(--text-muted);font-style:italic;padding:32px}
 
-/* ===== ARQUEO ===== */
+/* ARQUEO */
 .arqueo-meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .arqueo-meta label{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px}
 .arqueo-meta input{border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:13px}
@@ -118,7 +110,7 @@ table.denom-table{width:100%;border-collapse:collapse;font-size:13px}
 table.denom-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text-muted);padding:6px 10px;border-bottom:1px solid var(--border)}
 table.denom-table td{padding:5px 10px;border-bottom:1px solid #F1F5F9}
 table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
-.denom-label{font-weight:600;color:var(--text)}
+.denom-label{font-weight:600}
 .denom-total{text-align:right;font-weight:500}
 .denom-input{width:80px;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:13px;text-align:right}
 .denom-input:focus{outline:none;border-color:var(--accent)}
@@ -127,46 +119,45 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
 .firma-fields label{font-size:12px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px}
 .firma-fields input{border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;width:180px}
 
-/* ===== TEXT UTILS ===== */
-.txt-right{text-align:right}
-.txt-green{color:var(--green);font-weight:600}
-.txt-red{color:var(--red);font-weight:600}
-.txt-orange{color:var(--orange);font-weight:600}
-.cap::first-letter{text-transform:uppercase}
+/* TEXT UTILS */
+.txt-right{text-align:right}.txt-green{color:var(--green);font-weight:600}
+.txt-red{color:var(--red);font-weight:600}.txt-orange{color:var(--orange);font-weight:600}
 .badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
 .badge-ok{background:#D1FAE5;color:#065F46}
 
-/* ===== MODALS ===== */
+/* MODALS */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
-.modal-card{background:var(--surface);border-radius:12px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden}
-.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal-card{background:var(--surface);border-radius:12px;width:100%;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,.2);overflow:hidden;max-height:90vh;display:flex;flex-direction:column}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);flex-shrink:0}
 .modal-header h3{font-size:15px;font-weight:600}
 .modal-close{background:transparent;border:none;font-size:18px;color:var(--text-muted);cursor:pointer;padding:2px 6px;border-radius:4px}
-.modal-close:hover{background:var(--border);color:var(--text)}
-.modal-body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.modal-close:hover{background:var(--border)}
+.modal-body{padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
 .modal-body p{font-size:13px;color:var(--text-muted)}
-.modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border)}
+.modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border);flex-shrink:0}
 .form-row{display:flex;flex-direction:column;gap:4px}
 .form-label{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px}
-.form-input{padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:13px;outline:none;transition:border-color .15s;width:100%}
+.form-input{padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:13px;outline:none;width:100%}
 .form-input:focus{border-color:var(--accent)}
+.import-preview-box{background:#F8FAFC;border:1px solid var(--border);border-radius:6px;padding:12px;font-size:12px;line-height:1.8}
+.import-preview-box .sheet-ok{color:var(--green);font-weight:600}
+.import-preview-box .sheet-warn{color:var(--orange)}
+.warn-box{background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:10px 14px;font-size:12px;color:#92400e;line-height:1.5}
 
-/* ===== TOAST ===== */
-.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:var(--shadow-md);z-index:300;animation:fadeIn .2s ease}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:var(--shadow-md);z-index:300}
 .toast-ok{background:#065F46;color:#fff}
 .toast-error{background:#7F1D1D;color:#fff}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
 @media(max-width:640px){
   .denom-grid{grid-template-columns:1fr}
   .kpi-row{grid-template-columns:1fr 1fr}
-  .arqueo-meta{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== LOGIN ===== -->
+<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-card">
     <div class="login-logo">MI Global</div>
@@ -179,14 +170,13 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
   </div>
 </div>
 
-<!-- ===== APP ===== -->
+<!-- APP -->
 <div id="app" style="display:none;flex-direction:column;min-height:100vh">
 
-  <!-- HEADER -->
   <header class="app-header">
     <div class="header-left">
       <button class="btn-back-portal" onclick="window.location.href='https://jcgt1976.github.io/SIF-Portal/'">&larr; Portal</button>
-      <span class="header-sep" style="color:rgba(255,255,255,.2)">|</span>
+      <span class="header-sep">|</span>
       <span class="header-brand">MI Global</span>
       <span class="header-sep">|</span>
       <span class="header-module">Tesoreria</span>
@@ -203,36 +193,23 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
     </div>
   </header>
 
-  <!-- TAB NAV -->
   <nav class="tab-nav">
     <button class="tab-btn" id="tabBtn-arqueo"   onclick="showTab('arqueo')">Arqueo de Caja</button>
     <button class="tab-btn" id="tabBtn-petty"    onclick="showTab('petty')">Caja Chica</button>
-    <button class="tab-btn" id="tabBtn-amir"     onclick="showTab('amir')" style="display:none">Amir Salary</button>
+    <button class="tab-btn" id="tabBtn-amir"     onclick="showTab('amir')"     style="display:none">Amir Salary</button>
     <button class="tab-btn" id="tabBtn-tarjetas" onclick="showTab('tarjetas')" style="display:none">Tarjetas</button>
     <button class="tab-btn" id="tabBtn-firmas"   onclick="showTab('firmas')">Firmas</button>
   </nav>
 
-  <!-- MAIN -->
   <main class="app-main">
 
-    <!-- ========== TAB: ARQUEO DE CAJA ========== -->
+    <!-- ========== ARQUEO DE CAJA ========== -->
     <div id="tab-arqueo" class="tab-panel">
-
       <div class="kpi-row">
-        <div class="kpi-card">
-          <div class="kpi-label">Total Fisico</div>
-          <div class="kpi-value" id="kpi-total-fisico">$0.00</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Saldo Contable</div>
-          <div class="kpi-value" id="kpi-saldo-contable">$0.00</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Variacion</div>
-          <div class="kpi-value" id="kpi-variacion">$0.00</div>
-        </div>
+        <div class="kpi-card"><div class="kpi-label">Total Fisico</div><div class="kpi-value" id="kpi-total-fisico">$0.00</div></div>
+        <div class="kpi-card"><div class="kpi-label">Saldo Contable</div><div class="kpi-value" id="kpi-saldo-contable">$0.00</div></div>
+        <div class="kpi-card"><div class="kpi-label">Variacion</div><div class="kpi-value" id="kpi-variacion">$0.00</div></div>
       </div>
-
       <div class="section-card">
         <div class="section-header">
           <h2>Nuevo Arqueo</h2>
@@ -241,19 +218,13 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
             <label>Saldo Contable ($): <input type="number" id="arqueoSaldoContable" step="0.01" min="0" placeholder="0.00" oninput="calcArqueo()"></label>
           </div>
         </div>
-
         <div class="denom-grid">
           <div class="denom-section">
             <h3>Billetes</h3>
             <table class="denom-table">
               <thead><tr><th>Denominacion</th><th>Cantidad</th><th>Total</th></tr></thead>
               <tbody id="tbodyBilletes"></tbody>
-              <tfoot>
-                <tr>
-                  <td colspan="2"><strong>Subtotal Billetes</strong></td>
-                  <td class="denom-total" id="subtotalBilletes"><strong>$0.00</strong></td>
-                </tr>
-              </tfoot>
+              <tfoot><tr><td colspan="2"><strong>Subtotal Billetes</strong></td><td class="denom-total" id="subtotalBilletes"><strong>$0.00</strong></td></tr></tfoot>
             </table>
           </div>
           <div class="denom-section">
@@ -261,16 +232,10 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
             <table class="denom-table">
               <thead><tr><th>Denominacion</th><th>Cantidad</th><th>Total</th></tr></thead>
               <tbody id="tbodyMonedas"></tbody>
-              <tfoot>
-                <tr>
-                  <td colspan="2"><strong>Subtotal Monedas</strong></td>
-                  <td class="denom-total" id="subtotalMonedas"><strong>$0.00</strong></td>
-                </tr>
-              </tfoot>
+              <tfoot><tr><td colspan="2"><strong>Subtotal Monedas</strong></td><td class="denom-total" id="subtotalMonedas"><strong>$0.00</strong></td></tr></tfoot>
             </table>
           </div>
         </div>
-
         <div class="arqueo-footer">
           <div class="firma-fields">
             <label>Recibe: <input type="text" id="arqueoRecibe" placeholder="Nombre completo"></label>
@@ -279,62 +244,36 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
           <button class="btn-primary" id="btnGuardarArqueo" onclick="guardarArqueo()">Guardar Arqueo</button>
         </div>
       </div>
-
       <div class="section-card">
-        <div class="section-header">
-          <h2>Historial de Arqueos</h2>
-        </div>
+        <div class="section-header"><h2>Historial de Arqueos</h2></div>
         <div class="table-wrap">
           <table class="data-table">
-            <thead>
-              <tr>
-                <th>Fecha</th><th>Sucursal</th><th>Total Fisico</th>
-                <th>Saldo Contable</th><th>Variacion</th><th>Recibe</th><th>Entrega</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyArqueos">
-              <tr><td colspan="7" class="loading">Cargando...</td></tr>
-            </tbody>
+            <thead><tr><th>Fecha</th><th>Sucursal</th><th>Total Fisico</th><th>Saldo Contable</th><th>Variacion</th><th>Recibe</th><th>Entrega</th></tr></thead>
+            <tbody id="tbodyArqueos"><tr><td colspan="7" class="loading">Cargando...</td></tr></tbody>
           </table>
         </div>
       </div>
+    </div>
 
-    </div><!-- /tab-arqueo -->
-
-    <!-- ========== TAB: CAJA CHICA ========== -->
+    <!-- ========== CAJA CHICA ========== -->
     <div id="tab-petty" class="tab-panel">
-
       <div class="kpi-row">
-        <div class="kpi-card">
-          <div class="kpi-label">Saldo Actual</div>
-          <div class="kpi-value" id="kpi-petty-saldo">$0.00</div>
-        </div>
-        <div class="kpi-card kpi-green-border">
-          <div class="kpi-label">Total Entradas</div>
-          <div class="kpi-value txt-green" id="kpi-petty-entradas">$0.00</div>
-        </div>
-        <div class="kpi-card kpi-red-border">
-          <div class="kpi-label">Total Salidas</div>
-          <div class="kpi-value txt-red" id="kpi-petty-salidas">$0.00</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Movimientos</div>
-          <div class="kpi-value" id="kpi-petty-count">0</div>
-        </div>
+        <div class="kpi-card"><div class="kpi-label">Saldo Actual</div><div class="kpi-value" id="kpi-petty-saldo">$0.00</div></div>
+        <div class="kpi-card kpi-green-border"><div class="kpi-label">Total Entradas</div><div class="kpi-value txt-green" id="kpi-petty-entradas">$0.00</div></div>
+        <div class="kpi-card kpi-red-border"><div class="kpi-label">Total Salidas</div><div class="kpi-value txt-red" id="kpi-petty-salidas">$0.00</div></div>
+        <div class="kpi-card"><div class="kpi-label">Movimientos</div><div class="kpi-value" id="kpi-petty-count">0</div></div>
       </div>
-
       <div class="section-card">
         <div class="section-header">
           <h2>Caja Chica - <span id="pettySucursalLabel">Tijuana</span></h2>
           <div class="header-actions">
-            <button class="btn-secondary" id="btnImportExcel" onclick="showImportModal()">Importar Excel</button>
+            <button class="btn-secondary" id="btnImportExcel" onclick="showImportModal()">Importar desde Excel</button>
             <button class="btn-primary" id="btnNuevoPetty" onclick="showModal('modalPetty')">+ Nuevo Movimiento</button>
           </div>
         </div>
-
         <div class="filter-row">
           <label>Desde: <input type="date" id="pettyFechaDesde" onchange="cargarPettyCash()"></label>
-          <label>Hasta: <input type="date" id="pettyFechaHasta" onchange="cargarPettyCash()"></label>
+          <label>Hasta:  <input type="date" id="pettyFechaHasta" onchange="cargarPettyCash()"></label>
           <label>Tipo:
             <select id="pettyFiltroTipo" onchange="cargarPettyCash()">
               <option value="">Todos</option>
@@ -344,42 +283,28 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
           </label>
           <button class="btn-ghost" onclick="limpiarFiltrosPetty()">Limpiar</button>
         </div>
-
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Fecha</th><th>Folio</th><th>Descripcion</th>
+                <th>#</th><th>Fecha</th><th>Folio</th><th>Descripcion</th>
                 <th>Entrada</th><th>Salida</th><th>Saldo</th>
+                <th id="thDelPetty" style="display:none">Acc.</th>
               </tr>
             </thead>
-            <tbody id="tbodyPetty">
-              <tr><td colspan="6" class="loading">Cargando...</td></tr>
-            </tbody>
+            <tbody id="tbodyPetty"><tr><td colspan="8" class="loading">Cargando...</td></tr></tbody>
           </table>
         </div>
       </div>
+    </div>
 
-    </div><!-- /tab-petty -->
-
-    <!-- ========== TAB: AMIR SALARY ========== -->
+    <!-- ========== AMIR SALARY ========== -->
     <div id="tab-amir" class="tab-panel">
-
       <div class="kpi-row">
-        <div class="kpi-card">
-          <div class="kpi-label">Saldo Actual</div>
-          <div class="kpi-value" id="kpi-amir-saldo">$0.00</div>
-        </div>
-        <div class="kpi-card kpi-green-border">
-          <div class="kpi-label">Total Entradas</div>
-          <div class="kpi-value txt-green" id="kpi-amir-entradas">$0.00</div>
-        </div>
-        <div class="kpi-card kpi-red-border">
-          <div class="kpi-label">Total Salidas</div>
-          <div class="kpi-value txt-red" id="kpi-amir-salidas">$0.00</div>
-        </div>
+        <div class="kpi-card"><div class="kpi-label">Saldo Actual</div><div class="kpi-value" id="kpi-amir-saldo">$0.00</div></div>
+        <div class="kpi-card kpi-green-border"><div class="kpi-label">Total In flow</div><div class="kpi-value txt-green" id="kpi-amir-entradas">$0.00</div></div>
+        <div class="kpi-card kpi-red-border"><div class="kpi-label">Total Out flow</div><div class="kpi-value txt-red" id="kpi-amir-salidas">$0.00</div></div>
       </div>
-
       <div class="section-card">
         <div class="section-header">
           <h2>Amir Salary - Acceso Restringido</h2>
@@ -388,45 +313,28 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>Fecha</th><th>Descripcion</th><th>Entrada</th><th>Salida</th><th>Saldo</th></tr>
+              <tr><th>#</th><th>Fecha</th><th>Descripcion</th><th>In flow</th><th>Out flow</th><th>Saldo</th><th id="thDelAmir" style="display:none">Acc.</th></tr>
             </thead>
-            <tbody id="tbodyAmir">
-              <tr><td colspan="5" class="loading">Cargando...</td></tr>
-            </tbody>
+            <tbody id="tbodyAmir"><tr><td colspan="7" class="loading">Cargando...</td></tr></tbody>
           </table>
         </div>
       </div>
+    </div>
 
-    </div><!-- /tab-amir -->
-
-    <!-- ========== TAB: TARJETAS ========== -->
+    <!-- ========== TARJETAS ========== -->
     <div id="tab-tarjetas" class="tab-panel">
-
       <div class="kpi-row">
-        <div class="kpi-card kpi-red-border">
-          <div class="kpi-label">Saldo AMEX</div>
-          <div class="kpi-value txt-red" id="kpi-amex-saldo">$0.00</div>
-        </div>
-        <div class="kpi-card kpi-red-border">
-          <div class="kpi-label">Saldo Santander</div>
-          <div class="kpi-value txt-red" id="kpi-sant-saldo">$0.00</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Cargos (mes actual)</div>
-          <div class="kpi-value txt-red" id="kpi-cargos-mes">$0.00</div>
-        </div>
-        <div class="kpi-card kpi-green-border">
-          <div class="kpi-label">Pagos (mes actual)</div>
-          <div class="kpi-value txt-green" id="kpi-pagos-mes">$0.00</div>
-        </div>
+        <div class="kpi-card kpi-red-border"><div class="kpi-label">Saldo AMEX</div><div class="kpi-value txt-red" id="kpi-amex-saldo">$0.00</div></div>
+        <div class="kpi-card kpi-red-border"><div class="kpi-label">Saldo Santander</div><div class="kpi-value txt-red" id="kpi-sant-saldo">$0.00</div></div>
+        <div class="kpi-card"><div class="kpi-label">Cargos (mes actual)</div><div class="kpi-value txt-red" id="kpi-cargos-mes">$0.00</div></div>
+        <div class="kpi-card kpi-green-border"><div class="kpi-label">Pagos (mes actual)</div><div class="kpi-value txt-green" id="kpi-pagos-mes">$0.00</div></div>
       </div>
-
       <div class="section-card">
         <div class="section-header">
-          <h2>Tarjetas de Credito - Amir Tafreshi</h2>
+          <h2>Tarjetas - Amir Tafreshi</h2>
           <div class="header-actions">
             <select id="filtroTarjeta" class="form-input" style="width:auto;padding:7px 10px" onchange="cargarTarjetas()">
-              <option value="">Todas las tarjetas</option>
+              <option value="">Todas</option>
               <option value="amex">AMEX</option>
               <option value="santander">Santander</option>
             </select>
@@ -436,74 +344,45 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>Fecha</th><th>Tarjeta</th><th>Descripcion</th><th>Cargo</th><th>Pago</th></tr>
+              <tr><th>#</th><th>Fecha</th><th>Tarjeta</th><th>Descripcion</th><th>Cargo</th><th>Pago</th><th id="thDelTarj" style="display:none">Acc.</th></tr>
             </thead>
-            <tbody id="tbodyTarjetas">
-              <tr><td colspan="5" class="loading">Cargando...</td></tr>
-            </tbody>
+            <tbody id="tbodyTarjetas"><tr><td colspan="7" class="loading">Cargando...</td></tr></tbody>
           </table>
         </div>
       </div>
+    </div>
 
-    </div><!-- /tab-tarjetas -->
-
-    <!-- ========== TAB: FIRMAS ========== -->
+    <!-- ========== FIRMAS ========== -->
     <div id="tab-firmas" class="tab-panel">
-
       <div class="section-card">
-        <div class="section-header">
-          <h2>Firmas Autorizadas</h2>
-        </div>
+        <div class="section-header"><h2>Firmas Autorizadas</h2></div>
         <div class="table-wrap">
           <table class="data-table">
-            <thead>
-              <tr><th>Nombre</th><th>Cargo</th><th>Sucursal</th><th>Estado</th></tr>
-            </thead>
-            <tbody id="tbodyFirmas">
-              <tr><td colspan="4" class="loading">Cargando...</td></tr>
-            </tbody>
+            <thead><tr><th>Nombre</th><th>Cargo</th><th>Monto Autorizado</th><th>Sucursal</th><th>Estado</th></tr></thead>
+            <tbody id="tbodyFirmas"><tr><td colspan="5" class="loading">Cargando...</td></tr></tbody>
           </table>
         </div>
       </div>
-
-    </div><!-- /tab-firmas -->
+    </div>
 
   </main>
-</div><!-- /app -->
+</div>
 
-<!-- ===== MODALES ===== -->
-
-<!-- Modal: Nuevo Petty Cash -->
+<!-- MODAL: Nuevo Petty Cash -->
 <div id="modalPetty" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalPetty')">
   <div class="modal-card">
-    <div class="modal-header">
-      <h3>Nuevo Movimiento - Caja Chica</h3>
-      <button class="modal-close" onclick="hideModal('modalPetty')">x</button>
-    </div>
+    <div class="modal-header"><h3>Nuevo Movimiento - Caja Chica</h3><button class="modal-close" onclick="hideModal('modalPetty')">x</button></div>
     <div class="modal-body">
-      <div class="form-row">
-        <label class="form-label">Fecha</label>
-        <input class="form-input" type="date" id="pettyFecha">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Folio (opcional)</label>
-        <input class="form-input" type="text" id="pettyFolio" placeholder="No. de recibo">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Descripcion</label>
-        <input class="form-input" type="text" id="pettyDesc" placeholder="Concepto del movimiento">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Tipo</label>
+      <div class="form-row"><label class="form-label">Fecha</label><input class="form-input" type="date" id="pettyFecha"></div>
+      <div class="form-row"><label class="form-label">Folio (opcional)</label><input class="form-input" type="text" id="pettyFolio" placeholder="No. de recibo"></div>
+      <div class="form-row"><label class="form-label">Descripcion</label><input class="form-input" type="text" id="pettyDesc" placeholder="Concepto"></div>
+      <div class="form-row"><label class="form-label">Tipo</label>
         <select class="form-input" id="pettyTipoMov">
           <option value="entrada">Entrada (deposito / recibo)</option>
           <option value="salida">Salida (gasto / pago)</option>
         </select>
       </div>
-      <div class="form-row">
-        <label class="form-label">Monto ($)</label>
-        <input class="form-input" type="number" id="pettyMonto" step="0.01" min="0" placeholder="0.00">
-      </div>
+      <div class="form-row"><label class="form-label">Monto ($)</label><input class="form-input" type="number" id="pettyMonto" step="0.01" min="0" placeholder="0.00"></div>
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" onclick="hideModal('modalPetty')">Cancelar</button>
@@ -512,33 +391,20 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
   </div>
 </div>
 
-<!-- Modal: Amir Salary -->
+<!-- MODAL: Amir Salary -->
 <div id="modalAmir" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalAmir')">
   <div class="modal-card">
-    <div class="modal-header">
-      <h3>Nuevo Movimiento - Amir Salary</h3>
-      <button class="modal-close" onclick="hideModal('modalAmir')">x</button>
-    </div>
+    <div class="modal-header"><h3>Nuevo Movimiento - Amir Salary</h3><button class="modal-close" onclick="hideModal('modalAmir')">x</button></div>
     <div class="modal-body">
-      <div class="form-row">
-        <label class="form-label">Fecha</label>
-        <input class="form-input" type="date" id="amirFecha">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Descripcion</label>
-        <input class="form-input" type="text" id="amirDesc" placeholder="Concepto">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Tipo</label>
+      <div class="form-row"><label class="form-label">Fecha</label><input class="form-input" type="date" id="amirFecha"></div>
+      <div class="form-row"><label class="form-label">Descripcion</label><input class="form-input" type="text" id="amirDesc" placeholder="Concepto"></div>
+      <div class="form-row"><label class="form-label">Tipo</label>
         <select class="form-input" id="amirTipoMov">
-          <option value="entrada">Entrada</option>
-          <option value="salida">Salida</option>
+          <option value="entrada">In flow (entrada)</option>
+          <option value="salida">Out flow (salida)</option>
         </select>
       </div>
-      <div class="form-row">
-        <label class="form-label">Monto ($)</label>
-        <input class="form-input" type="number" id="amirMonto" step="0.01" min="0" placeholder="0.00">
-      </div>
+      <div class="form-row"><label class="form-label">Monto ($)</label><input class="form-input" type="number" id="amirMonto" step="0.01" min="0" placeholder="0.00"></div>
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" onclick="hideModal('modalAmir')">Cancelar</button>
@@ -547,40 +413,26 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
   </div>
 </div>
 
-<!-- Modal: Tarjeta -->
+<!-- MODAL: Tarjeta -->
 <div id="modalTarjeta" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalTarjeta')">
   <div class="modal-card">
-    <div class="modal-header">
-      <h3>Nuevo Movimiento - Tarjeta</h3>
-      <button class="modal-close" onclick="hideModal('modalTarjeta')">x</button>
-    </div>
+    <div class="modal-header"><h3>Nuevo Movimiento - Tarjeta</h3><button class="modal-close" onclick="hideModal('modalTarjeta')">x</button></div>
     <div class="modal-body">
-      <div class="form-row">
-        <label class="form-label">Fecha</label>
-        <input class="form-input" type="date" id="tarjetaFecha">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Tarjeta</label>
+      <div class="form-row"><label class="form-label">Fecha</label><input class="form-input" type="date" id="tarjetaFecha"></div>
+      <div class="form-row"><label class="form-label">Tarjeta</label>
         <select class="form-input" id="tarjetaTarjeta">
           <option value="amex">AMEX</option>
           <option value="santander">Santander</option>
         </select>
       </div>
-      <div class="form-row">
-        <label class="form-label">Descripcion</label>
-        <input class="form-input" type="text" id="tarjetaDesc" placeholder="Concepto del cargo o pago">
-      </div>
-      <div class="form-row">
-        <label class="form-label">Tipo</label>
+      <div class="form-row"><label class="form-label">Descripcion</label><input class="form-input" type="text" id="tarjetaDesc" placeholder="Concepto"></div>
+      <div class="form-row"><label class="form-label">Tipo</label>
         <select class="form-input" id="tarjetaTipo">
           <option value="cargo">Cargo</option>
           <option value="pago">Pago</option>
         </select>
       </div>
-      <div class="form-row">
-        <label class="form-label">Monto ($)</label>
-        <input class="form-input" type="number" id="tarjetaMonto" step="0.01" min="0" placeholder="0.00">
-      </div>
+      <div class="form-row"><label class="form-label">Monto ($)</label><input class="form-input" type="number" id="tarjetaMonto" step="0.01" min="0" placeholder="0.00"></div>
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" onclick="hideModal('modalTarjeta')">Cancelar</button>
@@ -589,36 +441,26 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
   </div>
 </div>
 
-<!-- Modal: Importar Excel -->
+<!-- MODAL: Importar desde Excel -->
 <div id="modalImport" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalImport')">
   <div class="modal-card">
-    <div class="modal-header">
-      <h3>Importar Caja Chica desde Excel</h3>
-      <button class="modal-close" onclick="hideModal('modalImport')">x</button>
-    </div>
+    <div class="modal-header"><h3>Importar desde Excel</h3><button class="modal-close" onclick="hideModal('modalImport')">x</button></div>
     <div class="modal-body">
-      <p>Selecciona el archivo Excel con el historial (hoja "Petty cash balance"). Los datos se importaran a la sucursal activa.</p>
-      <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:10px 14px;font-size:12px;color:#92400e;line-height:1.5">
-        Solo admin. Los registros se agregan sin borrar existentes. Verifica que la tabla este vacia antes de la primera importacion.
-      </div>
-      <div class="form-row">
-        <label class="form-label">Archivo</label>
-        <input class="form-input" type="file" id="importFile" accept=".xlsx,.xls">
-      </div>
-      <div id="importPreview" style="font-size:13px;color:var(--text-muted);min-height:20px"></div>
+      <div class="warn-box">Solo admin. Importa Caja Chica, Amir Salary, Tarjetas y Firmas. Verifica que las tablas esten vacias antes de importar por primera vez.</div>
+      <div class="form-row"><label class="form-label">Archivo Excel</label><input class="form-input" type="file" id="importFile" accept=".xlsx,.xls"></div>
+      <div id="importPreview" class="import-preview-box" style="display:none"></div>
     </div>
     <div class="modal-footer">
       <button class="btn-ghost" onclick="hideModal('modalImport')">Cancelar</button>
-      <button class="btn-primary" onclick="ejecutarImport()" id="btnImportConfirm" disabled>Importar</button>
+      <button class="btn-primary" onclick="ejecutarImport()" id="btnImportConfirm" disabled>Importar Todo</button>
     </div>
   </div>
 </div>
 
-<!-- Toast -->
 <div id="toast" class="toast" style="display:none"></div>
 
 <script>
-var APP_VERSION = '2026.12.10.5';
+var APP_VERSION = '2026.12.11.1';
 var SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
 var SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
 var MODULO_ID = 'tesoreria';
@@ -627,14 +469,54 @@ var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
   auth: { persistSession: true, autoRefreshToken: true, storage: window.localStorage }
 });
 
-var currentUser    = null;
-var currentRol     = '';
+var currentUser     = null;
+var currentRol      = '';
 var currentSucursal = 'tijuana';
-var importData     = [];
+var importParsed    = null;
 
 var BILLETES = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
 var MONEDAS  = [20, 10, 5, 2, 1, 0.5];
 var TABS     = ['arqueo', 'petty', 'amir', 'tarjetas', 'firmas'];
+
+// =================== UTILS ===================
+
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+function fmt(n) {
+  var num = parseFloat(n) || 0;
+  return '$' + num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtDate(d) { return d ? String(d).slice(0, 10) : ''; }
+
+function getAuthId() { return currentUser && currentUser._authId ? currentUser._authId : null; }
+
+function parseAmt(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  if (typeof val === 'number') return val;
+  var s = String(val).replace(/[$\s]/g, '').trim();
+  if (!s) return 0;
+  var dotIdx = s.lastIndexOf('.');
+  var comIdx = s.lastIndexOf(',');
+  if (comIdx > dotIdx) {
+    s = s.replace(/\./g, '').replace(',', '.');
+  } else {
+    s = s.replace(/,/g, '');
+  }
+  return parseFloat(s) || 0;
+}
+
+function showToast(msg, tipo) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + (tipo === 'error' ? 'toast-error' : 'toast-ok');
+  el.style.display = 'block';
+  setTimeout(function() { el.style.display = 'none'; }, 3200);
+}
+
+window.showModal = function showModal(id) { document.getElementById(id).style.display = 'flex'; };
+window.hideModal = function hideModal(id) { document.getElementById(id).style.display = 'none'; };
+window.closeModalOutside = function closeModalOutside(e, id) { if (e.target && e.target.id === id) hideModal(id); };
 
 // =================== AUTH ===================
 
@@ -644,20 +526,15 @@ async function bootstrapAuth() {
   await cargarUsuarioYArrancar(res.data.session.user);
 }
 
-window.loginEnter = function loginEnter(e) {
-  if (e.key === 'Enter') doLogin();
-};
+window.loginEnter = function loginEnter(e) { if (e.key === 'Enter') doLogin(); };
 
-window.doLogin = function doLogin() {
-  _doLogin();
-};
+window.doLogin = function doLogin() { _doLogin(); };
 async function _doLogin() {
   var usr = document.getElementById('usr').value.trim().toLowerCase();
   var pwd = document.getElementById('pwd').value;
   document.getElementById('loginErr').textContent = '';
   if (!usr || !pwd) { document.getElementById('loginErr').textContent = 'Ingresa usuario y contrasena'; return; }
-  var email = usr + '@mitech.local';
-  var res = await sb.auth.signInWithPassword({ email: email, password: pwd });
+  var res = await sb.auth.signInWithPassword({ email: usr + '@mitech.local', password: pwd });
   if (res.error) { document.getElementById('loginErr').textContent = 'Usuario o contrasena incorrectos'; return; }
   await cargarUsuarioYArrancar(res.data.user);
 }
@@ -669,77 +546,57 @@ async function cargarUsuarioYArrancar(authUser) {
   var user = res.data;
   if (user.activo === false) { mostrarDenegado('Usuario inactivo.'); return; }
   var mods = Array.isArray(user.modulos) ? user.modulos : [];
-  var tiene = user.rol === 'admin_master' || mods.includes(MODULO_ID);
-  if (!tiene) { mostrarDenegado('Sin acceso al modulo de Tesoreria.'); return; }
+  if (user.rol !== 'admin_master' && !mods.includes(MODULO_ID)) { mostrarDenegado('Sin acceso al modulo de Tesoreria.'); return; }
   currentUser = user;
   currentUser._authId = authUser.id;
   currentRol = user.rol || '';
   window.__initReport__(currentRol);
 }
 
-window.doLogout = function doLogout() {
-  sb.auth.signOut();
-  mostrarLogin();
-};
-
-sb.auth.onAuthStateChange(function(event) {
-  if (event === 'SIGNED_OUT') mostrarLogin();
-});
-
-function mostrarLogin() {
-  document.getElementById('loginScreen').style.display = 'flex';
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('pwd').value = '';
-}
-
-function mostrarDenegado(msg) {
-  document.getElementById('loginErr').textContent = msg || 'Acceso denegado.';
-  mostrarLogin();
-}
+window.doLogout = function doLogout() { sb.auth.signOut(); mostrarLogin(); };
+sb.auth.onAuthStateChange(function(event) { if (event === 'SIGNED_OUT') mostrarLogin(); });
+function mostrarLogin() { document.getElementById('loginScreen').style.display='flex'; document.getElementById('app').style.display='none'; document.getElementById('pwd').value=''; }
+function mostrarDenegado(msg) { document.getElementById('loginErr').textContent = msg || 'Acceso denegado.'; mostrarLogin(); }
 
 // =================== INIT ===================
 
 window.__initReport__ = function __initReport__(rol) {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
+  document.getElementById('headerUser').textContent = currentUser ? currentUser.username : '';
 
-  var uname = currentUser ? (currentUser.username || '') : '';
-  document.getElementById('headerUser').textContent = uname;
-
-  // Mostrar tabs segun rol
   var isAdmin = rol === 'admin_master';
   var canEdit = isAdmin || rol === 'cohost';
 
+  // Tabs admin-only
   document.getElementById('tabBtn-amir').style.display     = isAdmin ? '' : 'none';
   document.getElementById('tabBtn-tarjetas').style.display = isAdmin ? '' : 'none';
 
-  // Boton importar solo para admin_master
-  var bi = document.getElementById('btnImportExcel');
-  if (bi) bi.style.display = isAdmin ? '' : 'none';
-
+  // Botones de escritura
   if (!canEdit) {
-    var nb = document.getElementById('btnNuevoPetty');
-    if (nb) nb.style.display = 'none';
-    var na = document.getElementById('btnGuardarArqueo');
-    if (na) na.style.display = 'none';
+    var nb = document.getElementById('btnNuevoPetty'); if (nb) nb.style.display = 'none';
+    var na = document.getElementById('btnGuardarArqueo'); if (na) na.style.display = 'none';
   }
   if (!isAdmin) {
-    var bi = document.getElementById('btnImportExcel');
-    if (bi) bi.style.display = 'none';
+    var bi = document.getElementById('btnImportExcel'); if (bi) bi.style.display = 'none';
+  }
+
+  // Columnas de acciones (eliminar)
+  if (isAdmin) {
+    ['thDelPetty','thDelAmir','thDelTarj'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.style.display = '';
+    });
   }
 
   // Defaults de fecha
   var hoy = todayStr();
-  document.getElementById('arqueoFecha').value  = hoy;
-  document.getElementById('pettyFecha').value   = hoy;
-  document.getElementById('amirFecha').value    = hoy;
-  document.getElementById('tarjetaFecha').value = hoy;
+  ['arqueoFecha','pettyFecha','amirFecha','tarjetaFecha'].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.value = hoy;
+  });
 
-  // Construir tablas de denominaciones
   buildDenomTable('tbodyBilletes', BILLETES);
   buildDenomTable('tbodyMonedas', MONEDAS);
 
-  // Cargar tab inicial
   showTab('arqueo');
 };
 
@@ -747,11 +604,9 @@ window.__initReport__ = function __initReport__(rol) {
 
 window.setSucursal = function setSucursal(suc) {
   currentSucursal = suc;
-  var isTJ = suc === 'tijuana';
-  document.getElementById('btnTijuana').classList.toggle('active', isTJ);
-  document.getElementById('btnMonterrey').classList.toggle('active', !isTJ);
-  document.getElementById('pettySucursalLabel').textContent = isTJ ? 'Tijuana' : 'Monterrey';
-  // Recargar tabs dependientes de sucursal
+  document.getElementById('btnTijuana').classList.toggle('active', suc === 'tijuana');
+  document.getElementById('btnMonterrey').classList.toggle('active', suc === 'monterrey');
+  document.getElementById('pettySucursalLabel').textContent = suc === 'tijuana' ? 'Tijuana' : 'Monterrey';
   var active = getActiveTab();
   if (active === 'arqueo') cargarArqueos();
   if (active === 'petty')  cargarPettyCash();
@@ -759,10 +614,7 @@ window.setSucursal = function setSucursal(suc) {
 
 function getActiveTab() {
   var found = 'arqueo';
-  TABS.forEach(function(t) {
-    var el = document.getElementById('tabBtn-' + t);
-    if (el && el.classList.contains('active')) found = t;
-  });
+  TABS.forEach(function(t) { var el = document.getElementById('tabBtn-' + t); if (el && el.classList.contains('active')) found = t; });
   return found;
 }
 
@@ -782,60 +634,17 @@ window.showTab = function showTab(tabId) {
   if (tabId === 'firmas')   cargarFirmas();
 };
 
-// =================== UTILS ===================
-
-function todayStr() {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function fmt(n) {
-  var num = parseFloat(n) || 0;
-  return '$' + num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function fmtDate(d) {
-  if (!d) return '';
-  return String(d).slice(0, 10);
-}
-
-function getAuthId() {
-  return currentUser && currentUser._authId ? currentUser._authId : null;
-}
-
-function showToast(msg, tipo) {
-  var el = document.getElementById('toast');
-  el.textContent = msg;
-  el.className = 'toast ' + (tipo === 'error' ? 'toast-error' : 'toast-ok');
-  el.style.display = 'block';
-  setTimeout(function() { el.style.display = 'none'; }, 3200);
-}
-
-window.showModal = function showModal(id) {
-  document.getElementById(id).style.display = 'flex';
-};
-
-window.hideModal = function hideModal(id) {
-  document.getElementById(id).style.display = 'none';
-};
-
-window.closeModalOutside = function closeModalOutside(e, id) {
-  if (e.target && e.target.id === id) hideModal(id);
-};
-
-// =================== ARQUEO DE CAJA ===================
+// =================== ARQUEO ===================
 
 function buildDenomTable(tbodyId, denoms) {
-  var tbody = document.getElementById(tbodyId);
-  if (!tbody) return;
+  var tbody = document.getElementById(tbodyId); if (!tbody) return;
   var html = '';
   denoms.forEach(function(d) {
-    var key   = String(d).replace('.', '_');
+    var key = String(d).replace('.', '_');
     var label = d >= 1 ? '$' + d : '$0.50';
-    html += '<tr>';
-    html += '<td class="denom-label">' + label + '</td>';
+    html += '<tr><td class="denom-label">' + label + '</td>';
     html += '<td><input type="number" class="denom-input" id="den_' + key + '" min="0" value="0" oninput="calcArqueo()"></td>';
-    html += '<td class="denom-total" id="tot_' + key + '">$0.00</td>';
-    html += '</tr>';
+    html += '<td class="denom-total" id="tot_' + key + '">$0.00</td></tr>';
   });
   tbody.innerHTML = html;
 }
@@ -843,41 +652,29 @@ function buildDenomTable(tbodyId, denoms) {
 window.calcArqueo = function calcArqueo() {
   var totalB = 0;
   BILLETES.forEach(function(d) {
-    var key  = String(d).replace('.', '_');
-    var inp  = document.getElementById('den_' + key);
+    var key = String(d).replace('.', '_');
+    var inp = document.getElementById('den_' + key);
     var cant = inp ? (parseInt(inp.value) || 0) : 0;
-    var tot  = cant * d;
-    totalB  += tot;
-    var telEl = document.getElementById('tot_' + key);
-    if (telEl) telEl.textContent = fmt(tot);
+    var tot = cant * d; totalB += tot;
+    var tel = document.getElementById('tot_' + key); if (tel) tel.textContent = fmt(tot);
   });
   var totalM = 0;
   MONEDAS.forEach(function(d) {
-    var key  = String(d).replace('.', '_');
-    var inp  = document.getElementById('den_' + key);
+    var key = String(d).replace('.', '_');
+    var inp = document.getElementById('den_' + key);
     var cant = inp ? (parseInt(inp.value) || 0) : 0;
-    var tot  = cant * d;
-    totalM  += tot;
-    var telEl = document.getElementById('tot_' + key);
-    if (telEl) telEl.textContent = fmt(tot);
+    var tot = cant * d; totalM += tot;
+    var tel = document.getElementById('tot_' + key); if (tel) tel.textContent = fmt(tot);
   });
   var totalF = totalB + totalM;
   var saldoC = parseFloat(document.getElementById('arqueoSaldoContable').value) || 0;
   var variac = totalF - saldoC;
-
-  var sbEl = document.getElementById('subtotalBilletes');
-  var smEl = document.getElementById('subtotalMonedas');
-  if (sbEl) sbEl.innerHTML = '<strong>' + fmt(totalB) + '</strong>';
-  if (smEl) smEl.innerHTML = '<strong>' + fmt(totalM) + '</strong>';
-
+  var sbEl = document.getElementById('subtotalBilletes'); if (sbEl) sbEl.innerHTML = '<strong>' + fmt(totalB) + '</strong>';
+  var smEl = document.getElementById('subtotalMonedas'); if (smEl) smEl.innerHTML = '<strong>' + fmt(totalM) + '</strong>';
   document.getElementById('kpi-total-fisico').textContent   = fmt(totalF);
   document.getElementById('kpi-saldo-contable').textContent = fmt(saldoC);
-
   var varEl = document.getElementById('kpi-variacion');
-  if (varEl) {
-    varEl.textContent = fmt(variac);
-    varEl.className   = 'kpi-value ' + (Math.abs(variac) < 0.01 ? 'txt-green' : (variac > 0 ? 'txt-orange' : 'txt-red'));
-  }
+  if (varEl) { varEl.textContent = fmt(variac); varEl.className = 'kpi-value ' + (Math.abs(variac) < 0.01 ? 'txt-green' : (variac > 0 ? 'txt-orange' : 'txt-red')); }
 };
 
 window.guardarArqueo = function guardarArqueo() { _guardarArqueo(); };
@@ -887,82 +684,32 @@ async function _guardarArqueo() {
   var recibe  = document.getElementById('arqueoRecibe').value.trim();
   var entrega = document.getElementById('arqueoEntrega').value.trim();
   if (!fecha) { showToast('Selecciona la fecha', 'error'); return; }
-
-  var totalB = 0;
-  var detalle = [];
-  BILLETES.forEach(function(d) {
-    var key  = String(d).replace('.', '_');
-    var inp  = document.getElementById('den_' + key);
-    var cant = inp ? (parseInt(inp.value) || 0) : 0;
-    var tot  = cant * d;
-    totalB  += tot;
-    detalle.push({ tipo: 'billete', denominacion: d, cantidad: cant, total: tot });
-  });
-  var totalM = 0;
-  MONEDAS.forEach(function(d) {
-    var key  = String(d).replace('.', '_');
-    var inp  = document.getElementById('den_' + key);
-    var cant = inp ? (parseInt(inp.value) || 0) : 0;
-    var tot  = cant * d;
-    totalM  += tot;
-    detalle.push({ tipo: 'moneda', denominacion: d, cantidad: cant, total: tot });
-  });
+  var totalB = 0; var totalM = 0; var detalle = [];
+  BILLETES.forEach(function(d) { var key=String(d).replace('.','_'); var inp=document.getElementById('den_'+key); var cant=inp?(parseInt(inp.value)||0):0; var tot=cant*d; totalB+=tot; detalle.push({tipo:'billete',denominacion:d,cantidad:cant,total:tot}); });
+  MONEDAS.forEach(function(d)  { var key=String(d).replace('.','_'); var inp=document.getElementById('den_'+key); var cant=inp?(parseInt(inp.value)||0):0; var tot=cant*d; totalM+=tot; detalle.push({tipo:'moneda', denominacion:d,cantidad:cant,total:tot}); });
   var totalF = totalB + totalM;
-  var variac = totalF - saldoC;
-
-  var hRes = await sb.from('tes_arqueos').insert({
-    fecha: fecha, sucursal: currentSucursal,
-    saldo_contable: saldoC, total_billetes: totalB,
-    total_monedas: totalM, total_fisico: totalF,
-    variacion: variac, recibe: recibe, entrega: entrega,
-    usuario_id: getAuthId()
-  }).select().maybeSingle();
-
+  var hRes = await sb.from('tes_arqueos').insert({ fecha:fecha, sucursal:currentSucursal, saldo_contable:saldoC, total_billetes:totalB, total_monedas:totalM, total_fisico:totalF, variacion:totalF-saldoC, recibe:recibe, entrega:entrega, usuario_id:getAuthId() }).select().maybeSingle();
   if (hRes.error) { showToast('Error al guardar arqueo', 'error'); return; }
-
-  var arqueoId = hRes.data.id;
-  var rows = detalle.map(function(d) {
-    return { arqueo_id: arqueoId, tipo: d.tipo, denominacion: d.denominacion, cantidad: d.cantidad, total: d.total };
-  });
-  await sb.from('tes_arqueo_detalle').insert(rows);
-
+  await sb.from('tes_arqueo_detalle').insert(detalle.map(function(d) { return { arqueo_id:hRes.data.id, tipo:d.tipo, denominacion:d.denominacion, cantidad:d.cantidad, total:d.total }; }));
   showToast('Arqueo guardado');
   cargarArqueos();
-  calcArqueo();
 }
 
 async function cargarArqueos() {
-  var tbody = document.getElementById('tbodyArqueos');
-  if (!tbody) return;
+  var tbody = document.getElementById('tbodyArqueos'); if (!tbody) return;
   tbody.innerHTML = '<tr><td colspan="7" class="loading">Cargando...</td></tr>';
-
-  var res = await sb.from('tes_arqueos')
-    .select('*')
-    .eq('sucursal', currentSucursal)
-    .order('fecha', { ascending: false })
-    .limit(50);
-
-  if (res.error) { tbody.innerHTML = '<tr><td colspan="7" class="empty">Error al cargar</td></tr>'; return; }
-  if (!res.data || res.data.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="empty">Sin arqueos registrados</td></tr>';
-    return;
-  }
-
+  var res = await sb.from('tes_arqueos').select('*').eq('sucursal', currentSucursal).order('fecha', { ascending: false }).limit(50);
+  if (res.error || !res.data || res.data.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="empty">Sin arqueos</td></tr>'; return; }
   var html = '';
   res.data.forEach(function(row) {
-    var v   = parseFloat(row.variacion) || 0;
+    var v = parseFloat(row.variacion) || 0;
     var cls = Math.abs(v) < 0.01 ? 'txt-green' : (v > 0 ? 'txt-orange' : 'txt-red');
-    var suc = (row.sucursal || '');
-    suc = suc.charAt(0).toUpperCase() + suc.slice(1);
-    html += '<tr>';
-    html += '<td>' + fmtDate(row.fecha) + '</td>';
-    html += '<td>' + suc + '</td>';
+    var suc = (row.sucursal||''); suc = suc.charAt(0).toUpperCase() + suc.slice(1);
+    html += '<tr><td>' + fmtDate(row.fecha) + '</td><td>' + suc + '</td>';
     html += '<td class="txt-right">' + fmt(row.total_fisico) + '</td>';
     html += '<td class="txt-right">' + fmt(row.saldo_contable) + '</td>';
     html += '<td class="txt-right ' + cls + '">' + fmt(row.variacion) + '</td>';
-    html += '<td>' + (row.recibe  || '-') + '</td>';
-    html += '<td>' + (row.entrega || '-') + '</td>';
-    html += '</tr>';
+    html += '<td>' + (row.recibe||'-') + '</td><td>' + (row.entrega||'-') + '</td></tr>';
   });
   tbody.innerHTML = html;
 }
@@ -970,69 +717,48 @@ async function cargarArqueos() {
 // =================== CAJA CHICA ===================
 
 async function cargarPettyCash() {
-  var tbody = document.getElementById('tbodyPetty');
-  if (!tbody) return;
-  tbody.innerHTML = '<tr><td colspan="6" class="loading">Cargando...</td></tr>';
-
-  // Traer todos los registros de la sucursal para calcular saldo global
-  var allRes = await sb.from('tes_petty_cash')
-    .select('*')
-    .eq('sucursal', currentSucursal)
+  var tbody = document.getElementById('tbodyPetty'); if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="8" class="loading">Cargando...</td></tr>';
+  var query = sb.from('tes_petty_cash').select('*').eq('sucursal', currentSucursal)
+    .order('fila', { ascending: true, nullsFirst: false })
     .order('fecha', { ascending: true })
     .order('created_at', { ascending: true });
-
-  var allRows = allRes.data || [];
-
-  // KPIs globales
-  var totalEnt = 0, totalSal = 0;
-  allRows.forEach(function(r) {
-    totalEnt += parseFloat(r.entrada) || 0;
-    totalSal += parseFloat(r.salida)  || 0;
-  });
-  var saldoGlobal = totalEnt - totalSal;
-
-  document.getElementById('kpi-petty-saldo').textContent    = fmt(saldoGlobal);
+  var desde = document.getElementById('pettyFechaDesde').value;
+  var hasta  = document.getElementById('pettyFechaHasta').value;
+  if (desde) query = query.gte('fecha', desde);
+  if (hasta) query = query.lte('fecha', hasta);
+  var res = await query;
+  var allRows = res.data || [];
+  var totalEnt = 0; var totalSal = 0;
+  allRows.forEach(function(r) { totalEnt += parseFloat(r.entrada)||0; totalSal += parseFloat(r.salida)||0; });
+  document.getElementById('kpi-petty-saldo').textContent    = fmt(totalEnt - totalSal);
   document.getElementById('kpi-petty-entradas').textContent = fmt(totalEnt);
   document.getElementById('kpi-petty-salidas').textContent  = fmt(totalSal);
   document.getElementById('kpi-petty-count').textContent    = String(allRows.length);
-
-  // Mapa de saldo corriente por id
-  var saldoMap = {};
-  var saldoAcc = 0;
-  allRows.forEach(function(r) {
-    saldoAcc += (parseFloat(r.entrada) || 0) - (parseFloat(r.salida) || 0);
-    saldoMap[r.id] = saldoAcc;
-  });
-
-  // Aplicar filtros
-  var desde = document.getElementById('pettyFechaDesde').value;
-  var hasta  = document.getElementById('pettyFechaHasta').value;
-  var tipo   = document.getElementById('pettyFiltroTipo').value;
-
+  var tipo = document.getElementById('pettyFiltroTipo').value;
   var rows = allRows.slice();
-  if (desde) rows = rows.filter(function(r) { return r.fecha >= desde; });
-  if (hasta) rows = rows.filter(function(r) { return r.fecha <= hasta; });
   if (tipo === 'entrada') rows = rows.filter(function(r) { return parseFloat(r.entrada) > 0; });
   if (tipo === 'salida')  rows = rows.filter(function(r) { return parseFloat(r.salida)  > 0; });
-
-  if (rows.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="empty">Sin movimientos</td></tr>';
-    return;
-  }
-
+  if (rows.length === 0) { tbody.innerHTML = '<tr><td colspan="8" class="empty">Sin movimientos</td></tr>'; return; }
+  var saldo = 0;
+  var saldoMap = {};
+  allRows.forEach(function(r) { saldo += (parseFloat(r.entrada)||0) - (parseFloat(r.salida)||0); saldoMap[r.id] = saldo; });
+  var isAdmin = currentRol === 'admin_master';
   var html = '';
-  rows.forEach(function(row) {
-    var ent = parseFloat(row.entrada) || 0;
-    var sal = parseFloat(row.salida)  || 0;
-    var sal_row = saldoMap[row.id] !== undefined ? saldoMap[row.id] : 0;
-    var sal_cls = sal_row >= 0 ? 'txt-green' : 'txt-red';
+  rows.forEach(function(row, idx) {
+    var ent = parseFloat(row.entrada)||0;
+    var sal = parseFloat(row.salida)||0;
+    var sld = saldoMap[row.id] !== undefined ? saldoMap[row.id] : 0;
+    var cls = sld >= 0 ? 'txt-green' : 'txt-red';
     html += '<tr>';
+    html += '<td style="color:var(--text-muted);font-size:11px">' + (row.fila || (idx+1)) + '</td>';
     html += '<td>' + fmtDate(row.fecha) + '</td>';
-    html += '<td>' + (row.folio || '') + '</td>';
-    html += '<td>' + (row.descripcion || '') + '</td>';
+    html += '<td>' + (row.folio||'') + '</td>';
+    html += '<td>' + (row.descripcion||'') + '</td>';
     html += '<td class="txt-right txt-green">' + (ent > 0 ? fmt(ent) : '') + '</td>';
     html += '<td class="txt-right txt-red">'   + (sal > 0 ? fmt(sal) : '') + '</td>';
-    html += '<td class="txt-right ' + sal_cls + '">' + fmt(sal_row) + '</td>';
+    html += '<td class="txt-right ' + cls + '">' + fmt(sld) + '</td>';
+    html += '<td>' + (isAdmin ? '<button class="btn-del" onclick="borrarMov(\'tes_petty_cash\',\'' + row.id + '\',\'petty\')">x</button>' : '') + '</td>';
     html += '</tr>';
   });
   tbody.innerHTML = html;
@@ -1045,16 +771,9 @@ async function _guardarMovPetty() {
   var desc  = document.getElementById('pettyDesc').value.trim();
   var tipo  = document.getElementById('pettyTipoMov').value;
   var monto = parseFloat(document.getElementById('pettyMonto').value) || 0;
-  if (!fecha || !desc) { showToast('Fecha y descripcion son obligatorios', 'error'); return; }
+  if (!fecha || !desc) { showToast('Fecha y descripcion obligatorios', 'error'); return; }
   if (monto <= 0) { showToast('El monto debe ser mayor a cero', 'error'); return; }
-
-  var res = await sb.from('tes_petty_cash').insert({
-    fecha: fecha, folio: folio, descripcion: desc,
-    entrada: tipo === 'entrada' ? monto : 0,
-    salida:  tipo === 'salida'  ? monto : 0,
-    sucursal: currentSucursal, usuario_id: getAuthId()
-  });
-
+  var res = await sb.from('tes_petty_cash').insert({ fecha:fecha, folio:folio, descripcion:desc, entrada:tipo==='entrada'?monto:0, salida:tipo==='salida'?monto:0, sucursal:currentSucursal, usuario_id:getAuthId() });
   if (res.error) { showToast('Error al guardar', 'error'); return; }
   hideModal('modalPetty');
   document.getElementById('pettyDesc').value  = '';
@@ -1074,50 +793,34 @@ window.limpiarFiltrosPetty = function limpiarFiltrosPetty() {
 // =================== AMIR SALARY ===================
 
 async function cargarAmirSalary() {
-  var tbody = document.getElementById('tbodyAmir');
-  if (!tbody) return;
-  if (currentRol !== 'admin_master') {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">Acceso restringido</td></tr>';
-    return;
-  }
-  tbody.innerHTML = '<tr><td colspan="5" class="loading">Cargando...</td></tr>';
-
-  var res = await sb.from('tes_amir_salary')
-    .select('*')
+  var tbody = document.getElementById('tbodyAmir'); if (!tbody) return;
+  if (currentRol !== 'admin_master') { tbody.innerHTML = '<tr><td colspan="7" class="empty">Acceso restringido</td></tr>'; return; }
+  tbody.innerHTML = '<tr><td colspan="7" class="loading">Cargando...</td></tr>';
+  var res = await sb.from('tes_amir_salary').select('*')
+    .order('fila', { ascending: true, nullsFirst: false })
     .order('fecha', { ascending: true })
     .order('created_at', { ascending: true });
-
-  if (res.error) { tbody.innerHTML = '<tr><td colspan="5" class="empty">Error al cargar</td></tr>'; return; }
-
   var rows = res.data || [];
-  var totalEnt = 0, totalSal = 0;
-  rows.forEach(function(r) {
-    totalEnt += parseFloat(r.entrada) || 0;
-    totalSal += parseFloat(r.salida)  || 0;
-  });
-
+  var totalEnt = 0; var totalSal = 0;
+  rows.forEach(function(r) { totalEnt += parseFloat(r.entrada)||0; totalSal += parseFloat(r.salida)||0; });
   document.getElementById('kpi-amir-saldo').textContent    = fmt(totalEnt - totalSal);
   document.getElementById('kpi-amir-entradas').textContent = fmt(totalEnt);
   document.getElementById('kpi-amir-salidas').textContent  = fmt(totalSal);
-
-  if (rows.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">Sin movimientos</td></tr>';
-    return;
-  }
-
-  var saldo = 0;
-  var html  = '';
-  rows.forEach(function(row) {
-    var ent = parseFloat(row.entrada) || 0;
-    var sal = parseFloat(row.salida)  || 0;
-    saldo  += ent - sal;
+  if (rows.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="empty">Sin movimientos</td></tr>'; return; }
+  var saldo = 0; var html = '';
+  rows.forEach(function(row, idx) {
+    var ent = parseFloat(row.entrada)||0;
+    var sal = parseFloat(row.salida)||0;
+    saldo += ent - sal;
     var cls = saldo >= 0 ? 'txt-green' : 'txt-red';
     html += '<tr>';
+    html += '<td style="color:var(--text-muted);font-size:11px">' + (row.fila || (idx+1)) + '</td>';
     html += '<td>' + fmtDate(row.fecha) + '</td>';
-    html += '<td>' + (row.descripcion || '') + '</td>';
+    html += '<td>' + (row.descripcion||'') + '</td>';
     html += '<td class="txt-right txt-green">' + (ent > 0 ? fmt(ent) : '') + '</td>';
     html += '<td class="txt-right txt-red">'   + (sal > 0 ? fmt(sal) : '') + '</td>';
     html += '<td class="txt-right ' + cls + '">' + fmt(saldo) + '</td>';
+    html += '<td><button class="btn-del" onclick="borrarMov(\'tes_amir_salary\',\'' + row.id + '\',\'amir\')">x</button></td>';
     html += '</tr>';
   });
   tbody.innerHTML = html;
@@ -1131,13 +834,7 @@ async function _guardarMovAmir() {
   var monto = parseFloat(document.getElementById('amirMonto').value) || 0;
   if (!fecha || !desc) { showToast('Fecha y descripcion obligatorios', 'error'); return; }
   if (monto <= 0) { showToast('El monto debe ser mayor a cero', 'error'); return; }
-
-  var res = await sb.from('tes_amir_salary').insert({
-    fecha: fecha, descripcion: desc,
-    entrada: tipo === 'entrada' ? monto : 0,
-    salida:  tipo === 'salida'  ? monto : 0,
-    usuario_id: getAuthId()
-  });
+  var res = await sb.from('tes_amir_salary').insert({ fecha:fecha, descripcion:desc, entrada:tipo==='entrada'?monto:0, salida:tipo==='salida'?monto:0, usuario_id:getAuthId() });
   if (res.error) { showToast('Error al guardar', 'error'); return; }
   hideModal('modalAmir');
   document.getElementById('amirDesc').value  = '';
@@ -1149,55 +846,47 @@ async function _guardarMovAmir() {
 // =================== TARJETAS ===================
 
 async function cargarTarjetas() {
-  var tbody = document.getElementById('tbodyTarjetas');
-  if (!tbody) return;
-  tbody.innerHTML = '<tr><td colspan="5" class="loading">Cargando...</td></tr>';
-
+  var tbody = document.getElementById('tbodyTarjetas'); if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="7" class="loading">Cargando...</td></tr>';
   var filtro = document.getElementById('filtroTarjeta').value;
-  var query  = sb.from('tes_tarjetas').select('*').order('fecha', { ascending: false }).limit(200);
+  var query  = sb.from('tes_tarjetas').select('*')
+    .order('fila', { ascending: true, nullsFirst: false })
+    .order('fecha', { ascending: true }).limit(300);
   if (filtro) query = query.eq('tarjeta', filtro);
-
   var res = await query;
-  if (res.error) { tbody.innerHTML = '<tr><td colspan="5" class="empty">Error al cargar</td></tr>'; return; }
-
   var rows = res.data || [];
-  var amexSaldo = 0, santSaldo = 0, cargosMes = 0, pagosMes = 0;
+  var amexSaldo = 0; var santSaldo = 0; var cargosMes = 0; var pagosMes = 0;
   var mesActual = todayStr().slice(0, 7);
-
   rows.forEach(function(r) {
-    var m = parseFloat(r.monto) || 0;
+    var m = parseFloat(r.monto)||0;
     if (r.tipo === 'cargo') {
       if (r.tarjeta === 'amex')      amexSaldo += m;
       if (r.tarjeta === 'santander') santSaldo += m;
-      if ((r.fecha || '').slice(0, 7) === mesActual) cargosMes += m;
+      if ((r.fecha||'').slice(0,7) === mesActual) cargosMes += m;
     } else {
       if (r.tarjeta === 'amex')      amexSaldo -= m;
       if (r.tarjeta === 'santander') santSaldo -= m;
-      if ((r.fecha || '').slice(0, 7) === mesActual) pagosMes += m;
+      if ((r.fecha||'').slice(0,7) === mesActual) pagosMes += m;
     }
   });
-
   document.getElementById('kpi-amex-saldo').textContent  = fmt(amexSaldo);
   document.getElementById('kpi-sant-saldo').textContent  = fmt(santSaldo);
   document.getElementById('kpi-cargos-mes').textContent  = fmt(cargosMes);
   document.getElementById('kpi-pagos-mes').textContent   = fmt(pagosMes);
-
-  if (rows.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">Sin movimientos</td></tr>';
-    return;
-  }
-
+  if (rows.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="empty">Sin movimientos</td></tr>'; return; }
   var html = '';
-  rows.forEach(function(row) {
-    var m     = parseFloat(row.monto) || 0;
+  rows.forEach(function(row, idx) {
+    var m = parseFloat(row.monto)||0;
     var esCargo = row.tipo === 'cargo';
-    var tarj  = row.tarjeta === 'amex' ? 'AMEX' : 'Santander';
+    var tarj = row.tarjeta === 'amex' ? 'AMEX' : 'Santander';
     html += '<tr>';
+    html += '<td style="color:var(--text-muted);font-size:11px">' + (row.fila || (idx+1)) + '</td>';
     html += '<td>' + fmtDate(row.fecha) + '</td>';
     html += '<td>' + tarj + '</td>';
-    html += '<td>' + (row.descripcion || '') + '</td>';
+    html += '<td>' + (row.descripcion||'') + '</td>';
     html += '<td class="txt-right txt-red">'   + (esCargo ? fmt(m) : '') + '</td>';
     html += '<td class="txt-right txt-green">' + (!esCargo ? fmt(m) : '') + '</td>';
+    html += '<td><button class="btn-del" onclick="borrarMov(\'tes_tarjetas\',\'' + row.id + '\',\'tarjetas\')">x</button></td>';
     html += '</tr>';
   });
   tbody.innerHTML = html;
@@ -1212,11 +901,7 @@ async function _guardarMovTarjeta() {
   var monto   = parseFloat(document.getElementById('tarjetaMonto').value) || 0;
   if (!fecha || !desc) { showToast('Fecha y descripcion obligatorios', 'error'); return; }
   if (monto <= 0) { showToast('El monto debe ser mayor a cero', 'error'); return; }
-
-  var res = await sb.from('tes_tarjetas').insert({
-    fecha: fecha, tarjeta: tarjeta, descripcion: desc,
-    tipo: tipo, monto: monto, usuario_id: getAuthId()
-  });
+  var res = await sb.from('tes_tarjetas').insert({ fecha:fecha, tarjeta:tarjeta, descripcion:desc, tipo:tipo, monto:monto, usuario_id:getAuthId() });
   if (res.error) { showToast('Error al guardar', 'error'); return; }
   hideModal('modalTarjeta');
   document.getElementById('tarjetaDesc').value  = '';
@@ -1228,127 +913,263 @@ async function _guardarMovTarjeta() {
 // =================== FIRMAS ===================
 
 async function cargarFirmas() {
-  var tbody = document.getElementById('tbodyFirmas');
-  if (!tbody) return;
-  tbody.innerHTML = '<tr><td colspan="4" class="loading">Cargando...</td></tr>';
-
+  var tbody = document.getElementById('tbodyFirmas'); if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="5" class="loading">Cargando...</td></tr>';
   var res = await sb.from('tes_firmas').select('*').eq('activo', true).order('sucursal');
   if (res.error || !res.data || res.data.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="empty">Sin firmas registradas</td></tr>';
-    return;
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">Sin firmas registradas</td></tr>'; return;
   }
-
   var html = '';
   res.data.forEach(function(row) {
-    var suc = (row.sucursal || 'global');
-    suc = suc.charAt(0).toUpperCase() + suc.slice(1);
-    html += '<tr>';
-    html += '<td><strong>' + (row.nombre || '') + '</strong></td>';
-    html += '<td>' + (row.cargo || '-') + '</td>';
+    var suc = (row.sucursal||'global'); suc = suc.charAt(0).toUpperCase() + suc.slice(1);
+    html += '<tr><td><strong>' + (row.nombre||'') + '</strong></td>';
+    html += '<td>' + (row.cargo||'-') + '</td>';
+    html += '<td>' + (row.monto_autorizado||'-') + '</td>';
     html += '<td>' + suc + '</td>';
-    html += '<td><span class="badge badge-ok">Activo</span></td>';
-    html += '</tr>';
+    html += '<td><span class="badge badge-ok">Activo</span></td></tr>';
   });
   tbody.innerHTML = html;
 }
 
-// =================== IMPORT EXCEL ===================
+// =================== ELIMINAR MOVIMIENTO ===================
+
+window.borrarMov = function borrarMov(tabla, id, tabId) {
+  if (!window.confirm('Eliminar este movimiento? Esta accion no se puede deshacer.')) return;
+  _borrarMov(tabla, id, tabId);
+};
+async function _borrarMov(tabla, id, tabId) {
+  var res = await sb.from(tabla).delete().eq('id', id);
+  if (res.error) { showToast('Error al eliminar: ' + res.error.message, 'error'); return; }
+  showToast('Movimiento eliminado');
+  if (tabId === 'petty')    cargarPettyCash();
+  if (tabId === 'amir')     cargarAmirSalary();
+  if (tabId === 'tarjetas') cargarTarjetas();
+}
+
+// =================== IMPORT DESDE EXCEL ===================
 
 window.showImportModal = function showImportModal() {
-  if (currentRol !== 'admin_master') { showToast('Acceso restringido', 'error'); return; }
-  importData = [];
-  document.getElementById('importPreview').textContent = '';
+  importParsed = null;
+  document.getElementById('importPreview').style.display = 'none';
+  document.getElementById('importPreview').innerHTML = '';
   document.getElementById('btnImportConfirm').disabled = true;
   document.getElementById('importFile').value = '';
-  document.getElementById('importFile').onchange = previewImport;
+  document.getElementById('importFile').onchange = previewImportFile;
   showModal('modalImport');
 };
 
-function previewImport() {
+function parseFecha(val) {
+  if (!val) return null;
+  if (val instanceof Date) return val.toISOString().slice(0, 10);
+  var s = String(val).slice(0, 10);
+  return s.match(/^\d{4}-\d{2}-\d{2}$/) ? s : null;
+}
+
+function findHeaderRow(allRows, headerNames) {
+  for (var h = 0; h < allRows.length && h < 20; h++) {
+    var row = allRows[h];
+    if (!row) continue;
+    for (var c = 0; c < row.length; c++) {
+      if (row[c] && headerNames.indexOf(String(row[c]).trim()) !== -1) {
+        return h;
+      }
+    }
+  }
+  return -1;
+}
+
+function previewImportFile() {
   var inp = document.getElementById('importFile');
   if (!inp || !inp.files || !inp.files[0]) return;
-  var file = inp.files[0];
   var reader = new FileReader();
   reader.onload = function(e) {
     try {
       var wb = XLSX.read(e.target.result, { type: 'binary', cellDates: true });
-      var sheetName = 'Petty cash balance';
-      if (!wb.Sheets[sheetName]) {
-        document.getElementById('importPreview').textContent = 'Hoja "Petty cash balance" no encontrada en el archivo.';
-        return;
-      }
-      // Leer como arrays crudos para detectar la fila de encabezados dinamicamente
-      var allRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: null });
-      // Buscar la fila que contiene "Date" como encabezado
-      var headerIdx = -1;
-      for (var h = 0; h < allRows.length; h++) {
-        var row = allRows[h];
-        if (row && row.some(function(c) { return c && String(c).trim() === 'Date'; })) {
-          headerIdx = h;
-          break;
+      importParsed = { petty: [], amir: [], santander: [], amex: [], firmas: [] };
+      var preview = '';
+
+      // --- Petty Cash Balance ---
+      if (wb.Sheets['Petty cash balance']) {
+        var allRows = XLSX.utils.sheet_to_json(wb.Sheets['Petty cash balance'], { header: 1, defval: null });
+        var hIdx = findHeaderRow(allRows, ['Date', 'date']);
+        if (hIdx !== -1) {
+          var hdrs = allRows[hIdx];
+          var colDate = hdrs.indexOf('Date');
+          var colDesc = hdrs.indexOf('Description');
+          var colEnt  = hdrs.indexOf('Amount Deposited');
+          var colSal  = hdrs.indexOf('Amount Withdrawn');
+          var colFol  = hdrs.indexOf('Receipt No.');
+          allRows.slice(hIdx + 1).forEach(function(row, i) {
+            var fecha = parseFecha(row[colDate]);
+            var desc  = row[colDesc] ? String(row[colDesc]).trim() : '';
+            var ent   = parseAmt(row[colEnt]);
+            var sal   = parseAmt(row[colSal]);
+            if (!fecha || !desc || (!ent && !sal)) return;
+            importParsed.petty.push({ fecha:fecha, folio:String(row[colFol]||'').trim(), descripcion:desc, entrada:ent, salida:sal, fila:i+1 });
+          });
         }
+        preview += '<div class="' + (importParsed.petty.length > 0 ? 'sheet-ok' : 'sheet-warn') + '">';
+        preview += 'Caja Chica: ' + importParsed.petty.length + ' movimientos (' + currentSucursal + ')</div>';
       }
-      if (headerIdx === -1) {
-        document.getElementById('importPreview').textContent = 'No se encontro la fila de encabezados "Date" en la hoja.';
-        return;
-      }
-      var headers = allRows[headerIdx];
-      var dataRows = allRows.slice(headerIdx + 1);
-      importData = [];
-      dataRows.forEach(function(row) {
-        var obj = {};
-        headers.forEach(function(h, i) { if (h) obj[String(h).trim()] = row[i]; });
-        var fecha = obj['Date'];
-        var desc  = obj['Description'];
-        var ent   = parseFloat(obj['Amount Deposited'] || 0) || 0;
-        var sal   = parseFloat(obj['Amount Withdrawn']  || 0)  || 0;
-        var folio = String(obj['Receipt No.'] || '').trim();
-        if (!fecha || !desc || (!ent && !sal)) return;
-        var fechaStr;
-        if (fecha instanceof Date) {
-          fechaStr = fecha.toISOString().slice(0, 10);
-        } else {
-          fechaStr = String(fecha).slice(0, 10);
+
+      // --- Amir Salary ---
+      if (wb.Sheets['Amir salary']) {
+        var allRowsA = XLSX.utils.sheet_to_json(wb.Sheets['Amir salary'], { header: 1, defval: null });
+        var hIdxA = findHeaderRow(allRowsA, ['Date', 'date']);
+        if (hIdxA !== -1) {
+          var hdrsA = allRowsA[hIdxA];
+          var colDateA = hdrsA.indexOf('Date');
+          var colDescA = hdrsA.indexOf('Description');
+          var colInA   = hdrsA.indexOf('In flow');
+          var colOutA  = hdrsA.indexOf('Out flow');
+          allRowsA.slice(hIdxA + 1).forEach(function(row, i) {
+            var fecha = parseFecha(row[colDateA]);
+            var desc  = row[colDescA] ? String(row[colDescA]).trim() : '';
+            var ent   = parseAmt(row[colInA]);
+            var sal   = parseAmt(row[colOutA]);
+            if (!fecha || !desc || (!ent && !sal)) return;
+            importParsed.amir.push({ fecha:fecha, descripcion:desc, entrada:ent, salida:sal, fila:i+1 });
+          });
         }
-        importData.push({ fecha: fechaStr, folio: folio, descripcion: String(desc).trim(), entrada: ent, salida: sal });
-      });
-      var suc = currentSucursal.charAt(0).toUpperCase() + currentSucursal.slice(1);
-      document.getElementById('importPreview').textContent = importData.length + ' movimientos listos. Sucursal: ' + suc;
-      document.getElementById('btnImportConfirm').disabled = importData.length === 0;
+        preview += '<div class="' + (importParsed.amir.length > 0 ? 'sheet-ok' : 'sheet-warn') + '">';
+        preview += 'Amir Salary: ' + importParsed.amir.length + ' movimientos</div>';
+      }
+
+      // --- Tarjetas de Credito ---
+      var tsKey = null;
+      Object.keys(wb.Sheets).forEach(function(k) { if (k.indexOf('Tarjetas') !== -1 || k.indexOf('tarjetas') !== -1) tsKey = k; });
+      if (tsKey && wb.Sheets[tsKey]) {
+        var allRowsT = XLSX.utils.sheet_to_json(wb.Sheets[tsKey], { header: 1, defval: null });
+        var hIdxT = findHeaderRow(allRowsT, ['Date', 'date']);
+        if (hIdxT !== -1) {
+          var hdrsT = allRowsT[hIdxT];
+          // Santander: cols 0-5 (primer Date)
+          var col0 = 0;
+          // AMEX: buscar segundo 'Date' en la misma fila
+          var col7 = -1;
+          for (var ci = 1; ci < hdrsT.length; ci++) {
+            if (hdrsT[ci] && String(hdrsT[ci]).trim() === 'Date') { col7 = ci; break; }
+          }
+          allRowsT.slice(hIdxT + 1).forEach(function(row, i) {
+            // Santander
+            var fechaS = parseFecha(row[col0]);
+            var descS  = row[col0+2] ? String(row[col0+2]).trim() : '';
+            var entS   = parseAmt(row[col0+3]);
+            var salS   = parseAmt(row[col0+4]);
+            if (fechaS && descS && (entS || salS)) {
+              importParsed.santander.push({ fecha:fechaS, descripcion:descS, tarjeta:'santander', tipo:entS>0?'pago':'cargo', monto:entS>0?entS:salS, fila:i+1 });
+            }
+            // AMEX
+            if (col7 !== -1) {
+              var fechaA = parseFecha(row[col7]);
+              var descA  = row[col7+2] ? String(row[col7+2]).trim() : '';
+              var entA   = parseAmt(row[col7+3]);
+              var salA   = parseAmt(row[col7+4]);
+              if (fechaA && descA && (entA || salA)) {
+                importParsed.amex.push({ fecha:fechaA, descripcion:descA, tarjeta:'amex', tipo:entA>0?'pago':'cargo', monto:entA>0?entA:salA, fila:i+1 });
+              }
+            }
+          });
+        }
+        preview += '<div class="' + (importParsed.santander.length > 0 ? 'sheet-ok' : 'sheet-warn') + '">';
+        preview += 'Santander: ' + importParsed.santander.length + ' movimientos</div>';
+        preview += '<div class="' + (importParsed.amex.length > 0 ? 'sheet-ok' : 'sheet-warn') + '">';
+        preview += 'AMEX: ' + importParsed.amex.length + ' movimientos</div>';
+      }
+
+      // --- Firmas ---
+      var firmKey = null;
+      Object.keys(wb.Sheets).forEach(function(k) { if (k.indexOf('Firmas') !== -1 || k.indexOf('firmas') !== -1) firmKey = k; });
+      if (firmKey && wb.Sheets[firmKey]) {
+        var allRowsF = XLSX.utils.sheet_to_json(wb.Sheets[firmKey], { header: 1, defval: null });
+        var hIdxF = findHeaderRow(allRowsF, ['Nombre', 'nombre']);
+        if (hIdxF !== -1) {
+          allRowsF.slice(hIdxF + 1).forEach(function(row) {
+            var nombre = row[0] ? String(row[0]).trim() : '';
+            var cargo  = row[1] ? String(row[1]).trim() : '';
+            var monto  = row[2] !== null && row[2] !== undefined ? String(row[2]).trim() : '';
+            if (!nombre) return;
+            importParsed.firmas.push({ nombre:nombre, cargo:cargo, monto_autorizado:monto, sucursal:currentSucursal, activo:true });
+          });
+        }
+        preview += '<div class="' + (importParsed.firmas.length > 0 ? 'sheet-ok' : 'sheet-warn') + '">';
+        preview += 'Firmas: ' + importParsed.firmas.length + ' registros</div>';
+      }
+
+      var total = importParsed.petty.length + importParsed.amir.length + importParsed.santander.length + importParsed.amex.length + importParsed.firmas.length;
+      preview += '<div style="margin-top:8px;font-weight:600;color:var(--text)">Total: ' + total + ' registros para importar</div>';
+
+      var box = document.getElementById('importPreview');
+      box.innerHTML = preview;
+      box.style.display = 'block';
+      document.getElementById('btnImportConfirm').disabled = total === 0;
     } catch(err) {
-      document.getElementById('importPreview').textContent = 'Error: ' + err.message;
+      document.getElementById('importPreview').style.display = 'block';
+      document.getElementById('importPreview').innerHTML = '<span style="color:var(--red)">Error al leer: ' + err.message + '</span>';
     }
   };
-  reader.readAsBinaryString(file);
+  reader.readAsBinaryString(inp.files[0]);
 }
 
 window.ejecutarImport = function ejecutarImport() { _ejecutarImport(); };
 async function _ejecutarImport() {
-  if (!importData || importData.length === 0) return;
+  if (!importParsed) return;
   document.getElementById('btnImportConfirm').disabled = true;
-  document.getElementById('importPreview').textContent = 'Importando...';
-
-  var uid   = getAuthId();
+  var box = document.getElementById('importPreview');
+  box.innerHTML = '<div>Importando...</div>';
+  var uid = getAuthId();
   var total = 0;
-  var chunkSize = 100;
 
-  for (var i = 0; i < importData.length; i += chunkSize) {
-    var chunk = importData.slice(i, i + chunkSize).map(function(r) {
-      return { fecha: r.fecha, folio: r.folio, descripcion: r.descripcion,
-               entrada: r.entrada, salida: r.salida,
-               sucursal: currentSucursal, usuario_id: uid };
-    });
-    var res = await sb.from('tes_petty_cash').insert(chunk);
-    if (res.error) {
-      document.getElementById('importPreview').textContent = 'Error en batch ' + Math.floor(i / chunkSize + 1) + ': ' + res.error.message;
-      return;
+  async function insertChunks(tabla, rows, mapFn) {
+    for (var i = 0; i < rows.length; i += 100) {
+      var chunk = rows.slice(i, i + 100).map(mapFn);
+      var res = await sb.from(tabla).insert(chunk);
+      if (res.error) { box.innerHTML += '<div style="color:var(--red)">Error en ' + tabla + ' batch ' + (i/100+1) + ': ' + res.error.message + '</div>'; return false; }
+      total += chunk.length;
     }
-    total += chunk.length;
+    return true;
   }
 
-  hideModal('modalImport');
+  // Petty Cash
+  if (importParsed.petty.length > 0) {
+    var ok1 = await insertChunks('tes_petty_cash', importParsed.petty, function(r) {
+      return { fecha:r.fecha, folio:r.folio, descripcion:r.descripcion, entrada:r.entrada, salida:r.salida, sucursal:currentSucursal, fila:r.fila, usuario_id:uid };
+    });
+    if (!ok1) { document.getElementById('btnImportConfirm').disabled = false; return; }
+    box.innerHTML += '<div style="color:var(--green)">Caja Chica: ' + importParsed.petty.length + ' registros OK</div>';
+  }
+
+  // Amir Salary
+  if (importParsed.amir.length > 0) {
+    var ok2 = await insertChunks('tes_amir_salary', importParsed.amir, function(r) {
+      return { fecha:r.fecha, descripcion:r.descripcion, entrada:r.entrada, salida:r.salida, fila:r.fila, usuario_id:uid };
+    });
+    if (!ok2) { document.getElementById('btnImportConfirm').disabled = false; return; }
+    box.innerHTML += '<div style="color:var(--green)">Amir Salary: ' + importParsed.amir.length + ' registros OK</div>';
+  }
+
+  // Tarjetas Santander + AMEX
+  var allTarj = importParsed.santander.concat(importParsed.amex);
+  if (allTarj.length > 0) {
+    var ok3 = await insertChunks('tes_tarjetas', allTarj, function(r) {
+      return { fecha:r.fecha, tarjeta:r.tarjeta, descripcion:r.descripcion, tipo:r.tipo, monto:r.monto, fila:r.fila, usuario_id:uid };
+    });
+    if (!ok3) { document.getElementById('btnImportConfirm').disabled = false; return; }
+    box.innerHTML += '<div style="color:var(--green)">Tarjetas: ' + allTarj.length + ' registros OK</div>';
+  }
+
+  // Firmas
+  if (importParsed.firmas.length > 0) {
+    var ok4 = await insertChunks('tes_firmas', importParsed.firmas, function(r) {
+      return { nombre:r.nombre, cargo:r.cargo, monto_autorizado:r.monto_autorizado, sucursal:r.sucursal, activo:r.activo };
+    });
+    if (!ok4) { document.getElementById('btnImportConfirm').disabled = false; return; }
+    box.innerHTML += '<div style="color:var(--green)">Firmas: ' + importParsed.firmas.length + ' registros OK</div>';
+  }
+
+  box.innerHTML += '<div style="font-weight:600;margin-top:8px;color:var(--green)">Importacion completa: ' + total + ' registros</div>';
   showToast('Importacion completa: ' + total + ' registros');
-  cargarPettyCash();
+  setTimeout(function() { hideModal('modalImport'); cargarPettyCash(); }, 2000);
 }
 
 // =================== BOOT ===================
