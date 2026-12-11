@@ -391,6 +391,82 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
   </div>
 </div>
 
+<!-- MODAL: Editar Petty Cash -->
+<div id="modalEditPetty" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalEditPetty')">
+  <div class="modal-card">
+    <div class="modal-header"><h3>Editar Movimiento - Caja Chica</h3><button class="modal-close" onclick="hideModal('modalEditPetty')">x</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editPettyId">
+      <div class="form-row"><label class="form-label">Fecha</label><input class="form-input" type="date" id="editPettyFecha"></div>
+      <div class="form-row"><label class="form-label">Folio</label><input class="form-input" type="text" id="editPettyFolio" placeholder="No. de recibo"></div>
+      <div class="form-row"><label class="form-label">Descripcion</label><input class="form-input" type="text" id="editPettyDesc"></div>
+      <div class="form-row"><label class="form-label">Tipo</label>
+        <select class="form-input" id="editPettyTipo">
+          <option value="entrada">Entrada (deposito / recibo)</option>
+          <option value="salida">Salida (gasto / pago)</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Monto ($)</label><input class="form-input" type="number" id="editPettyMonto" step="0.01" min="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="hideModal('modalEditPetty')">Cancelar</button>
+      <button class="btn-primary" onclick="guardarEditPetty()">Guardar Cambio</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Editar Amir Salary -->
+<div id="modalEditAmir" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalEditAmir')">
+  <div class="modal-card">
+    <div class="modal-header"><h3>Editar Movimiento - Amir Salary</h3><button class="modal-close" onclick="hideModal('modalEditAmir')">x</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editAmirId">
+      <div class="form-row"><label class="form-label">Fecha</label><input class="form-input" type="date" id="editAmirFecha"></div>
+      <div class="form-row"><label class="form-label">Descripcion</label><input class="form-input" type="text" id="editAmirDesc"></div>
+      <div class="form-row"><label class="form-label">Tipo</label>
+        <select class="form-input" id="editAmirTipo">
+          <option value="entrada">In flow (entrada)</option>
+          <option value="salida">Out flow (salida)</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Monto ($)</label><input class="form-input" type="number" id="editAmirMonto" step="0.01" min="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="hideModal('modalEditAmir')">Cancelar</button>
+      <button class="btn-primary" onclick="guardarEditAmir()">Guardar Cambio</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Editar Tarjeta -->
+<div id="modalEditTarjeta" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalEditTarjeta')">
+  <div class="modal-card">
+    <div class="modal-header"><h3>Editar Movimiento - Tarjeta</h3><button class="modal-close" onclick="hideModal('modalEditTarjeta')">x</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editTarjId">
+      <div class="form-row"><label class="form-label">Fecha</label><input class="form-input" type="date" id="editTarjFecha"></div>
+      <div class="form-row"><label class="form-label">Tarjeta</label>
+        <select class="form-input" id="editTarjTarjeta">
+          <option value="amex">AMEX</option>
+          <option value="santander">Santander</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Descripcion</label><input class="form-input" type="text" id="editTarjDesc"></div>
+      <div class="form-row"><label class="form-label">Tipo</label>
+        <select class="form-input" id="editTarjTipo">
+          <option value="cargo">Cargo</option>
+          <option value="pago">Pago</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Monto ($)</label><input class="form-input" type="number" id="editTarjMonto" step="0.01" min="0"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="hideModal('modalEditTarjeta')">Cancelar</button>
+      <button class="btn-primary" onclick="guardarEditTarjeta()">Guardar Cambio</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: Amir Salary -->
 <div id="modalAmir" class="modal-overlay" style="display:none" onclick="closeModalOutside(event,'modalAmir')">
   <div class="modal-card">
@@ -460,7 +536,7 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
 <div id="toast" class="toast" style="display:none"></div>
 
 <script>
-var APP_VERSION = '2026.12.11.1';
+var APP_VERSION = '2026.12.11.2';
 var SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
 var SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
 var MODULO_ID = 'tesoreria';
@@ -477,6 +553,9 @@ var importParsed    = null;
 var BILLETES = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
 var MONEDAS  = [20, 10, 5, 2, 1, 0.5];
 var TABS     = ['arqueo', 'petty', 'amir', 'tarjetas', 'firmas'];
+var _pettyRows = [];
+var _amirRows  = [];
+var _tarjRows  = [];
 
 // =================== UTILS ===================
 
@@ -729,6 +808,7 @@ async function cargarPettyCash() {
   if (hasta) query = query.lte('fecha', hasta);
   var res = await query;
   var allRows = res.data || [];
+  _pettyRows = allRows;
   var totalEnt = 0; var totalSal = 0;
   allRows.forEach(function(r) { totalEnt += parseFloat(r.entrada)||0; totalSal += parseFloat(r.salida)||0; });
   document.getElementById('kpi-petty-saldo').textContent    = fmt(totalEnt - totalSal);
@@ -758,7 +838,12 @@ async function cargarPettyCash() {
     html += '<td class="txt-right txt-green">' + (ent > 0 ? fmt(ent) : '') + '</td>';
     html += '<td class="txt-right txt-red">'   + (sal > 0 ? fmt(sal) : '') + '</td>';
     html += '<td class="txt-right ' + cls + '">' + fmt(sld) + '</td>';
-    html += '<td>' + (isAdmin ? '<button class="btn-del" onclick="borrarMov(\'tes_petty_cash\',\'' + row.id + '\',\'petty\')">x</button>' : '') + '</td>';
+    html += '<td style="white-space:nowrap">';
+    if (isAdmin) {
+      html += '<button class="btn-del" onclick="editarMov(\'petty\',\''+row.id+'\')" style="margin-right:4px">E</button>';
+      html += '<button class="btn-del" onclick="borrarMov(\'tes_petty_cash\',\''+row.id+'\',\'petty\')">x</button>';
+    }
+    html += '</td>';
     html += '</tr>';
   });
   tbody.innerHTML = html;
@@ -807,6 +892,7 @@ async function cargarAmirSalary() {
   document.getElementById('kpi-amir-entradas').textContent = fmt(totalEnt);
   document.getElementById('kpi-amir-salidas').textContent  = fmt(totalSal);
   if (rows.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="empty">Sin movimientos</td></tr>'; return; }
+  _amirRows = rows;
   var saldo = 0; var html = '';
   rows.forEach(function(row, idx) {
     var ent = parseFloat(row.entrada)||0;
@@ -820,7 +906,10 @@ async function cargarAmirSalary() {
     html += '<td class="txt-right txt-green">' + (ent > 0 ? fmt(ent) : '') + '</td>';
     html += '<td class="txt-right txt-red">'   + (sal > 0 ? fmt(sal) : '') + '</td>';
     html += '<td class="txt-right ' + cls + '">' + fmt(saldo) + '</td>';
-    html += '<td><button class="btn-del" onclick="borrarMov(\'tes_amir_salary\',\'' + row.id + '\',\'amir\')">x</button></td>';
+    html += '<td style="white-space:nowrap">';
+    html += '<button class="btn-del" onclick="editarMov(\'amir\',\''+row.id+'\')" style="margin-right:4px">E</button>';
+    html += '<button class="btn-del" onclick="borrarMov(\'tes_amir_salary\',\''+row.id+'\',\'amir\')">x</button>';
+    html += '</td>';
     html += '</tr>';
   });
   tbody.innerHTML = html;
@@ -855,6 +944,7 @@ async function cargarTarjetas() {
   if (filtro) query = query.eq('tarjeta', filtro);
   var res = await query;
   var rows = res.data || [];
+  _tarjRows = rows;
   var amexSaldo = 0; var santSaldo = 0; var cargosMes = 0; var pagosMes = 0;
   var mesActual = todayStr().slice(0, 7);
   rows.forEach(function(r) {
@@ -886,7 +976,10 @@ async function cargarTarjetas() {
     html += '<td>' + (row.descripcion||'') + '</td>';
     html += '<td class="txt-right txt-red">'   + (esCargo ? fmt(m) : '') + '</td>';
     html += '<td class="txt-right txt-green">' + (!esCargo ? fmt(m) : '') + '</td>';
-    html += '<td><button class="btn-del" onclick="borrarMov(\'tes_tarjetas\',\'' + row.id + '\',\'tarjetas\')">x</button></td>';
+    html += '<td style="white-space:nowrap">';
+    html += '<button class="btn-del" onclick="editarMovTarj(\'tarjetas\',\''+row.id+'\')" style="margin-right:4px">E</button>';
+    html += '<button class="btn-del" onclick="borrarMov(\'tes_tarjetas\',\''+row.id+'\',\'tarjetas\')">x</button>';
+    html += '</td>';
     html += '</tr>';
   });
   tbody.innerHTML = html;
@@ -1170,6 +1263,107 @@ async function _ejecutarImport() {
   box.innerHTML += '<div style="font-weight:600;margin-top:8px;color:var(--green)">Importacion completa: ' + total + ' registros</div>';
   showToast('Importacion completa: ' + total + ' registros');
   setTimeout(function() { hideModal('modalImport'); cargarPettyCash(); }, 2000);
+}
+
+// =================== EDITAR MOVIMIENTO ===================
+
+window.editarMov = function editarMov(tabId, id) {
+  if (tabId === 'petty') {
+    var row = null;
+    for (var i = 0; i < _pettyRows.length; i++) { if (_pettyRows[i].id === id) { row = _pettyRows[i]; break; } }
+    if (!row) return;
+    var tipo = parseFloat(row.entrada) > 0 ? 'entrada' : 'salida';
+    var monto = parseFloat(row.entrada) > 0 ? parseFloat(row.entrada) : parseFloat(row.salida);
+    document.getElementById('editPettyId').value    = id;
+    document.getElementById('editPettyFecha').value = fmtDate(row.fecha);
+    document.getElementById('editPettyFolio').value = row.folio || '';
+    document.getElementById('editPettyDesc').value  = row.descripcion || '';
+    document.getElementById('editPettyTipo').value  = tipo;
+    document.getElementById('editPettyMonto').value = monto;
+    showModal('modalEditPetty');
+  } else if (tabId === 'amir') {
+    var rowA = null;
+    for (var j = 0; j < _amirRows.length; j++) { if (_amirRows[j].id === id) { rowA = _amirRows[j]; break; } }
+    if (!rowA) return;
+    var tipoA = parseFloat(rowA.entrada) > 0 ? 'entrada' : 'salida';
+    var montoA = parseFloat(rowA.entrada) > 0 ? parseFloat(rowA.entrada) : parseFloat(rowA.salida);
+    document.getElementById('editAmirId').value    = id;
+    document.getElementById('editAmirFecha').value = fmtDate(rowA.fecha);
+    document.getElementById('editAmirDesc').value  = rowA.descripcion || '';
+    document.getElementById('editAmirTipo').value  = tipoA;
+    document.getElementById('editAmirMonto').value = montoA;
+    showModal('modalEditAmir');
+  }
+};
+
+window.editarMovTarj = function editarMovTarj(tabId, id) {
+  var rowT = null;
+  for (var k = 0; k < _tarjRows.length; k++) { if (_tarjRows[k].id === id) { rowT = _tarjRows[k]; break; } }
+  if (!rowT) return;
+  document.getElementById('editTarjId').value      = id;
+  document.getElementById('editTarjFecha').value   = fmtDate(rowT.fecha);
+  document.getElementById('editTarjTarjeta').value = rowT.tarjeta || 'amex';
+  document.getElementById('editTarjDesc').value    = rowT.descripcion || '';
+  document.getElementById('editTarjTipo').value    = rowT.tipo || 'cargo';
+  document.getElementById('editTarjMonto').value   = parseFloat(rowT.monto) || 0;
+  showModal('modalEditTarjeta');
+};
+
+window.guardarEditPetty = function guardarEditPetty() { _guardarEditPetty(); };
+async function _guardarEditPetty() {
+  var id    = document.getElementById('editPettyId').value;
+  var fecha = document.getElementById('editPettyFecha').value;
+  var folio = document.getElementById('editPettyFolio').value.trim();
+  var desc  = document.getElementById('editPettyDesc').value.trim();
+  var tipo  = document.getElementById('editPettyTipo').value;
+  var monto = parseFloat(document.getElementById('editPettyMonto').value) || 0;
+  if (!fecha || !desc || monto <= 0) { showToast('Completa todos los campos', 'error'); return; }
+  var res = await sb.from('tes_petty_cash').update({
+    fecha: fecha, folio: folio, descripcion: desc,
+    entrada: tipo === 'entrada' ? monto : 0,
+    salida:  tipo === 'salida'  ? monto : 0
+  }).eq('id', id);
+  if (res.error) { showToast('Error al guardar: ' + res.error.message, 'error'); return; }
+  hideModal('modalEditPetty');
+  showToast('Movimiento actualizado');
+  cargarPettyCash();
+}
+
+window.guardarEditAmir = function guardarEditAmir() { _guardarEditAmir(); };
+async function _guardarEditAmir() {
+  var id    = document.getElementById('editAmirId').value;
+  var fecha = document.getElementById('editAmirFecha').value;
+  var desc  = document.getElementById('editAmirDesc').value.trim();
+  var tipo  = document.getElementById('editAmirTipo').value;
+  var monto = parseFloat(document.getElementById('editAmirMonto').value) || 0;
+  if (!fecha || !desc || monto <= 0) { showToast('Completa todos los campos', 'error'); return; }
+  var res = await sb.from('tes_amir_salary').update({
+    fecha: fecha, descripcion: desc,
+    entrada: tipo === 'entrada' ? monto : 0,
+    salida:  tipo === 'salida'  ? monto : 0
+  }).eq('id', id);
+  if (res.error) { showToast('Error al guardar: ' + res.error.message, 'error'); return; }
+  hideModal('modalEditAmir');
+  showToast('Movimiento actualizado');
+  cargarAmirSalary();
+}
+
+window.guardarEditTarjeta = function guardarEditTarjeta() { _guardarEditTarjeta(); };
+async function _guardarEditTarjeta() {
+  var id      = document.getElementById('editTarjId').value;
+  var fecha   = document.getElementById('editTarjFecha').value;
+  var tarjeta = document.getElementById('editTarjTarjeta').value;
+  var desc    = document.getElementById('editTarjDesc').value.trim();
+  var tipo    = document.getElementById('editTarjTipo').value;
+  var monto   = parseFloat(document.getElementById('editTarjMonto').value) || 0;
+  if (!fecha || !desc || monto <= 0) { showToast('Completa todos los campos', 'error'); return; }
+  var res = await sb.from('tes_tarjetas').update({
+    fecha: fecha, tarjeta: tarjeta, descripcion: desc, tipo: tipo, monto: monto
+  }).eq('id', id);
+  if (res.error) { showToast('Error al guardar: ' + res.error.message, 'error'); return; }
+  hideModal('modalEditTarjeta');
+  showToast('Movimiento actualizado');
+  cargarTarjetas();
 }
 
 // =================== BOOT ===================
