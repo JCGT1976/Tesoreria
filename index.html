@@ -34,10 +34,9 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--
 #app{display:flex;flex-direction:column;min-height:100vh}
 
 /* HEADER */
-.app-header{background:var(--header-bg);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;flex-shrink:0;position:sticky;top:0;z-index:100}
+.app-header{background:var(--header-bg);color:#fff;flex-shrink:0;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px}
 .header-left{display:flex;align-items:center;gap:10px}
-.btn-back-portal{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);font-size:12px;padding:5px 11px;border-radius:var(--radius);cursor:pointer;transition:all .15s}
-.btn-back-portal:hover{background:rgba(255,255,255,.1);color:#fff}
 .header-sep{color:rgba(255,255,255,.2)}
 .header-brand{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45)}
 .header-module{font-size:16px;font-weight:700;color:var(--accent)}
@@ -45,10 +44,21 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--
 .suc-toggle{display:flex;background:rgba(255,255,255,.1);border-radius:6px;padding:3px}
 .suc-btn{background:transparent;border:none;color:rgba(255,255,255,.65);font-size:13px;font-weight:500;padding:5px 14px;border-radius:4px;cursor:pointer;transition:all .15s}
 .suc-btn.active{background:var(--accent);color:#fff;font-weight:600}
-.header-right{display:flex;align-items:center;gap:12px}
-#headerUser{font-size:13px;color:rgba(255,255,255,.65);font-weight:500}
+.header-right{display:flex;align-items:center;gap:10px}
+.user-chip{display:flex;align-items:center;gap:8px}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#0F172A;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.user-info{display:flex;flex-direction:column;line-height:1.2}
+.user-name{font-size:12px;font-weight:600;color:#fff}
+.user-role{font-size:10px;font-weight:700;background:#F59E0B;color:#0F172A;padding:1px 6px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;width:fit-content}
+.btn-back-portal{background:transparent;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);font-size:12px;padding:5px 11px;border-radius:var(--radius);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-back-portal:hover{background:rgba(255,255,255,.12);color:#fff}
 .btn-logout{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);font-size:12px;padding:5px 12px;border-radius:var(--radius);cursor:pointer}
 .btn-logout:hover{background:rgba(255,255,255,.1);color:#fff}
+.header-session{background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.08);padding:3px 24px;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.session-info{font-size:11px;color:rgba(255,255,255,.5)}
+.session-timer{font-size:11px;font-weight:600;color:var(--accent)}
+.btn-renew{background:transparent;border:none;color:rgba(255,255,255,.5);font-size:11px;cursor:pointer;padding:0;text-decoration:underline}
+.btn-renew:hover{color:#fff}
 
 /* TAB NAV */
 .tab-nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 24px;gap:4px;flex-shrink:0}
@@ -174,22 +184,34 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
 <div id="app" style="display:none;flex-direction:column;min-height:100vh">
 
   <header class="app-header">
-    <div class="header-left">
-      <button class="btn-back-portal" onclick="window.location.href='https://jcgt1976.github.io/SIF-Portal/'">&larr; Portal</button>
-      <span class="header-sep">|</span>
-      <span class="header-brand">MI Global</span>
-      <span class="header-sep">|</span>
-      <span class="header-module">Tesoreria</span>
-    </div>
-    <div class="header-center">
-      <div class="suc-toggle">
-        <button id="btnTijuana" class="suc-btn active" onclick="setSucursal('tijuana')">Tijuana</button>
-        <button id="btnMonterrey" class="suc-btn" onclick="setSucursal('monterrey')">Monterrey</button>
+    <div class="header-top">
+      <div class="header-left">
+        <span class="header-brand">MI Global</span>
+        <span class="header-sep">|</span>
+        <span class="header-module">Tesoreria</span>
+      </div>
+      <div class="header-center">
+        <div class="suc-toggle">
+          <button id="btnTijuana" class="suc-btn active" onclick="setSucursal('tijuana')">Tijuana</button>
+          <button id="btnMonterrey" class="suc-btn" onclick="setSucursal('monterrey')">Monterrey</button>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="user-chip">
+          <div class="user-avatar" id="headerAvatar">JG</div>
+          <div class="user-info">
+            <span class="user-name" id="headerUser"></span>
+            <span class="user-role" id="headerRole">Admin</span>
+          </div>
+        </div>
+        <button class="btn-back-portal" onclick="window.location.href='https://jcgt1976.github.io/SIF-Portal/'">&larr; Portal</button>
+        <button class="btn-logout" onclick="doLogout()">Salir</button>
       </div>
     </div>
-    <div class="header-right">
-      <span id="headerUser"></span>
-      <button class="btn-logout" onclick="doLogout()">Salir</button>
+    <div class="header-session">
+      <span class="session-info">Sesion activa | expira en</span>
+      <span class="session-timer" id="sessionTimer">--:--</span>
+      <button class="btn-renew" onclick="renovarSesion()">Renovar</button>
     </div>
   </header>
 
@@ -536,7 +558,7 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
 <div id="toast" class="toast" style="display:none"></div>
 
 <script>
-var APP_VERSION = '2026.12.11.2';
+var APP_VERSION = '2026.12.11.3';
 var SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
 var SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
 var MODULO_ID = 'tesoreria';
@@ -642,7 +664,19 @@ function mostrarDenegado(msg) { document.getElementById('loginErr').textContent 
 window.__initReport__ = function __initReport__(rol) {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
-  document.getElementById('headerUser').textContent = currentUser ? currentUser.username : '';
+  var uname = currentUser ? (currentUser.username || '') : '';
+  document.getElementById('headerUser').textContent = uname;
+  // Avatar initials
+  var parts = uname.replace(/[^a-zA-Z0-9]/g,' ').trim().split(/\s+/);
+  var initials = parts.length >= 2
+    ? (parts[0][0] + parts[parts.length-1][0]).toUpperCase()
+    : uname.slice(0,2).toUpperCase();
+  document.getElementById('headerAvatar').textContent = initials;
+  // Role badge
+  var rolLabels = { 'admin_master': 'Admin Master', 'cohost': 'Cohost', 'view': 'Vista' };
+  document.getElementById('headerRole').textContent = rolLabels[rol] || rol;
+  // Session timer
+  iniciarTimerSesion();
 
   var isAdmin = rol === 'admin_master';
   var canEdit = isAdmin || rol === 'cohost';
@@ -1365,6 +1399,44 @@ async function _guardarEditTarjeta() {
   showToast('Movimiento actualizado');
   cargarTarjetas();
 }
+
+// =================== SESSION TIMER ===================
+
+var _sessionTimerInterval = null;
+
+function iniciarTimerSesion() {
+  if (_sessionTimerInterval) clearInterval(_sessionTimerInterval);
+  _actualizarTimer();
+  _sessionTimerInterval = setInterval(_actualizarTimer, 1000);
+}
+
+async function _actualizarTimer() {
+  var res = await sb.auth.getSession();
+  if (!res.data || !res.data.session) {
+    document.getElementById('sessionTimer').textContent = '--:--';
+    return;
+  }
+  var expAt = res.data.session.expires_at;
+  if (!expAt) return;
+  var diff = Math.floor(expAt - Date.now() / 1000);
+  if (diff <= 0) {
+    document.getElementById('sessionTimer').textContent = '00:00';
+    document.getElementById('sessionTimer').style.color = 'var(--red)';
+    return;
+  }
+  var mins = Math.floor(diff / 60);
+  var secs = diff % 60;
+  var txt = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+  document.getElementById('sessionTimer').textContent = txt;
+  document.getElementById('sessionTimer').style.color = diff < 120 ? 'var(--red)' : 'var(--accent)';
+}
+
+window.renovarSesion = function renovarSesion() {
+  sb.auth.refreshSession().then(function(res) {
+    if (!res.error) showToast('Sesion renovada');
+    else showToast('Error al renovar', 'error');
+  });
+};
 
 // =================== BOOT ===================
 bootstrapAuth();
