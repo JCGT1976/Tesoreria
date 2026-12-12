@@ -289,6 +289,7 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
         <div class="section-header">
           <h2>Caja Chica - <span id="pettySucursalLabel">Tijuana</span></h2>
           <div class="header-actions">
+            <button class="btn-ghost" id="btnLimpiarPetty" onclick="limpiarTablaPetty()" style="display:none;border-color:#EF4444;color:#EF4444">Limpiar tabla</button>
             <button class="btn-secondary" id="btnImportExcel" onclick="showImportModal()">Importar desde Excel</button>
             <button class="btn-primary" id="btnNuevoPetty" onclick="showModal('modalPetty')">+ Nuevo Movimiento</button>
           </div>
@@ -558,7 +559,7 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
 <div id="toast" class="toast" style="display:none"></div>
 
 <script>
-var APP_VERSION = '2026.12.11.3';
+var APP_VERSION = '2026.12.11.4';
 var SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
 var SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
 var MODULO_ID = 'tesoreria';
@@ -692,6 +693,8 @@ window.__initReport__ = function __initReport__(rol) {
   }
   if (!isAdmin) {
     var bi = document.getElementById('btnImportExcel'); if (bi) bi.style.display = 'none';
+  } else {
+    var bl = document.getElementById('btnLimpiarPetty'); if (bl) bl.style.display = '';
   }
 
   // Columnas de acciones (eliminar)
@@ -835,7 +838,8 @@ async function cargarPettyCash() {
   var query = sb.from('tes_petty_cash').select('*').eq('sucursal', currentSucursal)
     .order('fila', { ascending: true, nullsFirst: false })
     .order('fecha', { ascending: true })
-    .order('created_at', { ascending: true });
+    .order('created_at', { ascending: true })
+    .range(0, 9999);
   var desde = document.getElementById('pettyFechaDesde').value;
   var hasta  = document.getElementById('pettyFechaHasta').value;
   if (desde) query = query.gte('fecha', desde);
@@ -1398,6 +1402,20 @@ async function _guardarEditTarjeta() {
   hideModal('modalEditTarjeta');
   showToast('Movimiento actualizado');
   cargarTarjetas();
+}
+
+// =================== LIMPIAR TABLA ===================
+
+window.limpiarTablaPetty = function limpiarTablaPetty() {
+  if (!window.confirm('ADVERTENCIA: Esto borra TODOS los movimientos de Caja Chica (' + currentSucursal + '). ' +
+    'Esta accion NO se puede deshacer. Continuar?')) return;
+  _limpiarTablaPetty();
+};
+async function _limpiarTablaPetty() {
+  var res = await sb.from('tes_petty_cash').delete().eq('sucursal', currentSucursal);
+  if (res.error) { showToast('Error: ' + res.error.message, 'error'); return; }
+  showToast('Tabla limpia. Lista para reimportar.');
+  cargarPettyCash();
 }
 
 // =================== SESSION TIMER ===================
