@@ -129,6 +129,16 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
 .firma-fields label{font-size:12px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px}
 .firma-fields input{border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:13px;width:180px}
 
+/* FIRMA CARDS */
+.firma-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:24px}
+.firma-card{background:var(--surface);border-radius:10px;padding:20px;border:1px solid var(--border);text-align:center;transition:box-shadow .2s}
+.firma-card:hover{box-shadow:var(--shadow-md)}
+.firma-avatar{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#0F172A;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.firma-card-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.firma-card-cargo{font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.4}
+.firma-monto{background:var(--accent-bg);border:1px solid var(--accent);border-radius:20px;font-size:12px;font-weight:700;color:var(--accent-dark);padding:4px 14px;display:inline-block}
+.firma-monto.sin-limite{background:#D1FAE5;border-color:var(--green);color:#065F46}
+
 /* TEXT UTILS */
 .txt-right{text-align:right}.txt-green{color:var(--green);font-weight:600}
 .txt-red{color:var(--red);font-weight:600}.txt-orange{color:var(--orange);font-weight:600}
@@ -331,7 +341,10 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
       <div class="section-card">
         <div class="section-header">
           <h2>Amir Salary - Acceso Restringido</h2>
-          <button class="btn-primary" id="btnNuevoAmir" onclick="showModal('modalAmir')">+ Nuevo Movimiento</button>
+          <div class="header-actions">
+            <button class="btn-ghost" id="btnLimpiarAmir" onclick="limpiarTabla('tes_amir_salary','amir')" style="display:none;border-color:#EF4444;color:#EF4444">Limpiar tabla</button>
+            <button class="btn-primary" id="btnNuevoAmir" onclick="showModal('modalAmir')">+ Nuevo Movimiento</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="data-table">
@@ -356,6 +369,7 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
         <div class="section-header">
           <h2>Tarjetas - Amir Tafreshi</h2>
           <div class="header-actions">
+            <button class="btn-ghost" id="btnLimpiarTarj" onclick="limpiarTabla('tes_tarjetas','tarjetas')" style="display:none;border-color:#EF4444;color:#EF4444">Limpiar tabla</button>
             <select id="filtroTarjeta" class="form-input" style="width:auto;padding:7px 10px" onchange="cargarTarjetas()">
               <option value="">Todas</option>
               <option value="amex">AMEX</option>
@@ -378,12 +392,12 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
     <!-- ========== FIRMAS ========== -->
     <div id="tab-firmas" class="tab-panel">
       <div class="section-card">
-        <div class="section-header"><h2>Firmas Autorizadas</h2></div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Nombre</th><th>Cargo</th><th>Monto Autorizado</th><th>Sucursal</th><th>Estado</th></tr></thead>
-            <tbody id="tbodyFirmas"><tr><td colspan="5" class="loading">Cargando...</td></tr></tbody>
-          </table>
+        <div class="section-header">
+          <h2>Firmas Autorizadas</h2>
+          <span style="font-size:12px;color:var(--text-muted)">Consulta informativa -- solo lectura</span>
+        </div>
+        <div id="firmaCards" class="firma-cards">
+          <div style="padding:32px;text-align:center;color:var(--text-muted)">Cargando...</div>
         </div>
       </div>
     </div>
@@ -559,7 +573,7 @@ table.denom-table tfoot td{padding:8px 10px;border-top:2px solid var(--border)}
 <div id="toast" class="toast" style="display:none"></div>
 
 <script>
-var APP_VERSION = '2026.12.11.4';
+var APP_VERSION = '2026.12.11.5';
 var SUPABASE_URL  = 'https://nzrzrbatcmzcmrmyrama.supabase.co';
 var SUPABASE_ANON = 'sb_publishable_JMa-_sAXxw3LQrlqR7p7ww_RqLhY89X';
 var MODULO_ID = 'tesoreria';
@@ -695,6 +709,8 @@ window.__initReport__ = function __initReport__(rol) {
     var bi = document.getElementById('btnImportExcel'); if (bi) bi.style.display = 'none';
   } else {
     var bl = document.getElementById('btnLimpiarPetty'); if (bl) bl.style.display = '';
+    var bla = document.getElementById('btnLimpiarAmir'); if (bla) bla.style.display = '';
+    var blt = document.getElementById('btnLimpiarTarj'); if (blt) blt.style.display = '';
   }
 
   // Columnas de acciones (eliminar)
@@ -922,7 +938,8 @@ async function cargarAmirSalary() {
   var res = await sb.from('tes_amir_salary').select('*')
     .order('fila', { ascending: true, nullsFirst: false })
     .order('fecha', { ascending: true })
-    .order('created_at', { ascending: true });
+    .order('created_at', { ascending: true })
+    .range(0, 9999);
   var rows = res.data || [];
   var totalEnt = 0; var totalSal = 0;
   rows.forEach(function(r) { totalEnt += parseFloat(r.entrada)||0; totalSal += parseFloat(r.salida)||0; });
@@ -978,7 +995,8 @@ async function cargarTarjetas() {
   var filtro = document.getElementById('filtroTarjeta').value;
   var query  = sb.from('tes_tarjetas').select('*')
     .order('fila', { ascending: true, nullsFirst: false })
-    .order('fecha', { ascending: true }).limit(300);
+    .order('fecha', { ascending: true })
+    .range(0, 2999);
   if (filtro) query = query.eq('tarjeta', filtro);
   var res = await query;
   var rows = res.data || [];
@@ -1044,22 +1062,31 @@ async function _guardarMovTarjeta() {
 // =================== FIRMAS ===================
 
 async function cargarFirmas() {
-  var tbody = document.getElementById('tbodyFirmas'); if (!tbody) return;
-  tbody.innerHTML = '<tr><td colspan="5" class="loading">Cargando...</td></tr>';
-  var res = await sb.from('tes_firmas').select('*').eq('activo', true).order('sucursal');
+  var container = document.getElementById('firmaCards');
+  if (!container) return;
+  container.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted)">Cargando...</div>';
+  var res = await sb.from('tes_firmas').select('*').eq('activo', true).order('nombre');
   if (res.error || !res.data || res.data.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">Sin firmas registradas</td></tr>'; return;
+    container.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted)">Sin firmas registradas</div>';
+    return;
   }
   var html = '';
   res.data.forEach(function(row) {
-    var suc = (row.sucursal||'global'); suc = suc.charAt(0).toUpperCase() + suc.slice(1);
-    html += '<tr><td><strong>' + (row.nombre||'') + '</strong></td>';
-    html += '<td>' + (row.cargo||'-') + '</td>';
-    html += '<td>' + (row.monto_autorizado||'-') + '</td>';
-    html += '<td>' + suc + '</td>';
-    html += '<td><span class="badge badge-ok">Activo</span></td></tr>';
+    var nombre = row.nombre || '';
+    var words = nombre.trim().split(/\s+/);
+    var initials = words.length >= 2
+      ? (words[0][0] + words[words.length-1][0]).toUpperCase()
+      : nombre.slice(0,2).toUpperCase();
+    var monto = row.monto_autorizado || '-';
+    var montoClass = (monto === 'Sin Limite' || monto === 'Sin limite') ? 'firma-monto sin-limite' : 'firma-monto';
+    html += '<div class="firma-card">';
+    html += '<div class="firma-avatar">' + initials + '</div>';
+    html += '<div class="firma-card-name">' + nombre + '</div>';
+    html += '<div class="firma-card-cargo">' + (row.cargo||'') + '</div>';
+    html += '<span class="' + montoClass + '">' + monto + '</span>';
+    html += '</div>';
   });
-  tbody.innerHTML = html;
+  container.innerHTML = html;
 }
 
 // =================== ELIMINAR MOVIMIENTO ===================
@@ -1406,16 +1433,26 @@ async function _guardarEditTarjeta() {
 
 // =================== LIMPIAR TABLA ===================
 
-window.limpiarTablaPetty = function limpiarTablaPetty() {
-  if (!window.confirm('ADVERTENCIA: Esto borra TODOS los movimientos de Caja Chica (' + currentSucursal + '). ' +
-    'Esta accion NO se puede deshacer. Continuar?')) return;
-  _limpiarTablaPetty();
+window.limpiarTabla = function limpiarTabla(tabla, tabId) {
+  var label = tabId === 'petty' ? 'Caja Chica (' + currentSucursal + ')' :
+              tabId === 'amir'  ? 'Amir Salary' : 'Tarjetas';
+  if (!window.confirm('ADVERTENCIA: Borrar TODOS los movimientos de ' + label + '? No se puede deshacer.')) return;
+  _limpiarTabla(tabla, tabId);
 };
-async function _limpiarTablaPetty() {
-  var res = await sb.from('tes_petty_cash').delete().eq('sucursal', currentSucursal);
+async function _limpiarTabla(tabla, tabId) {
+  var query = sb.from(tabla).delete();
+  if (tabId === 'petty') query = query.eq('sucursal', currentSucursal);
+  else query = query.neq('id', '00000000-0000-0000-0000-000000000000');
+  var res = await query;
   if (res.error) { showToast('Error: ' + res.error.message, 'error'); return; }
   showToast('Tabla limpia. Lista para reimportar.');
-  cargarPettyCash();
+  if (tabId === 'petty')    cargarPettyCash();
+  if (tabId === 'amir')     cargarAmirSalary();
+  if (tabId === 'tarjetas') cargarTarjetas();
+}
+
+window.limpiarTablaPetty = function limpiarTablaPetty() {
+  limpiarTabla('tes_petty_cash', 'petty');
 }
 
 // =================== SESSION TIMER ===================
